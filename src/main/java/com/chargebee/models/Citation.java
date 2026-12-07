@@ -44,12 +44,16 @@ public class Citation extends Resource<Citation> {
         return optString("param_name");
     }
 
-    public String authorName() {
-        return reqString("author_name");
+    public String content() {
+        return reqString("content");
     }
 
     public ConfidenceLevel confidenceLevel() {
         return optEnum("confidence_level", ConfidenceLevel.class);
+    }
+
+    public String authorName() {
+        return reqString("author_name");
     }
 
     public Timestamp createdAt() {

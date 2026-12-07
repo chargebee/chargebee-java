@@ -78,12 +78,6 @@ public class PricingPageSession extends Resource<PricingPageSession> {
         }
 
 
-        public CreateForNewSubscriptionRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
-            return this;
-        }
-
-
         public CreateForNewSubscriptionRequest autoSelectLocalCurrency(Boolean autoSelectLocalCurrency) {
             params.addOpt("auto_select_local_currency", autoSelectLocalCurrency);
             return this;
@@ -92,6 +86,12 @@ public class PricingPageSession extends Resource<PricingPageSession> {
 
         public CreateForNewSubscriptionRequest custom(JSONObject custom) {
             params.addOpt("custom", custom);
+            return this;
+        }
+
+
+        public CreateForNewSubscriptionRequest locale(String locale) {
+            params.addOpt("locale", locale);
             return this;
         }
 
@@ -351,6 +351,12 @@ public class PricingPageSession extends Resource<PricingPageSession> {
 
         public CreateForExistingSubscriptionRequest custom(JSONObject custom) {
             params.addOpt("custom", custom);
+            return this;
+        }
+
+
+        public CreateForExistingSubscriptionRequest locale(String locale) {
+            params.addOpt("locale", locale);
             return this;
         }
 

@@ -427,6 +427,18 @@ public class UnbilledCharge extends Resource<UnbilledCharge> {
             params.addOpt("item_tiers[package_size][" + index + "]", itemTierPackageSize);
             return this;
         }
+        public CreateRequest itemPriceDescription(int index, String itemPriceDescription) {
+            params.addOpt("item_prices[description][" + index + "]", itemPriceDescription);
+            return this;
+        }
+        public CreateRequest itemPriceEntityDescription(int index, String itemPriceEntityDescription) {
+            params.addOpt("item_prices[entity_description][" + index + "]", itemPriceEntityDescription);
+            return this;
+        }
+        public CreateRequest chargeEntityDescription(int index, String chargeEntityDescription) {
+            params.addOpt("charges[entity_description][" + index + "]", chargeEntityDescription);
+            return this;
+        }
         public CreateRequest chargeAmount(int index, Long chargeAmount) {
             params.addOpt("charges[amount][" + index + "]", chargeAmount);
             return this;

@@ -356,6 +356,14 @@ public class ResultBase {
         return (OrganizationDetail)get("organization_detail");
     }
 
+    public Preference preference() {
+        return (Preference)get("preference");
+    }
+
+    public PreferenceDefinition preferenceDefinition() {
+        return (PreferenceDefinition)get("preference_definition");
+    }
+
     public Currency currency() {
         return (Currency)get("currency");
     }
@@ -410,6 +418,10 @@ public class ResultBase {
 
     public RetrySegment retrySegment() {
         return (RetrySegment)get("retry_segment");
+    }
+
+    public InvoiceRetryContext invoiceRetryContext() {
+        return (InvoiceRetryContext)get("invoice_retry_context");
     }
 
     public Meter meter() {
@@ -500,10 +512,6 @@ public class ResultBase {
         return (Execution)get("execution");
     }
 
-    public DraftEstimate draftEstimate() {
-        return (DraftEstimate)get("draft_estimate");
-    }
-
     public UsageSummary usageSummary() {
         return (UsageSummary)get("usage_summary");
     }
@@ -550,6 +558,18 @@ public class ResultBase {
 
     public EmailAttachment emailAttachment() {
         return (EmailAttachment)get("email_attachment");
+    }
+
+    public CreditRate creditRate() {
+        return (CreditRate)get("credit_rate");
+    }
+
+    public CreditRateOverride creditRateOverride() {
+        return (CreditRateOverride)get("credit_rate_override");
+    }
+
+    public SubscriptionCreditRate subscriptionCreditRate() {
+        return (SubscriptionCreditRate)get("subscription_credit_rate");
     }
 
     public LedgerAccountBalance ledgerAccountBalance() {

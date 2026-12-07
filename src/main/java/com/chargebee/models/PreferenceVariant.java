@@ -27,17 +27,14 @@ public class PreferenceVariant extends Resource<PreferenceVariant> {
     // Fields
     //=======
 
-    @Deprecated
     public String value() {
         return reqString("value");
     }
 
-    @Deprecated
     public Boolean allowOverrideInInterface() {
         return optBoolean("allow_override_in_interface");
     }
 
-    @Deprecated
     public Boolean allowOverrideInApi() {
         return optBoolean("allow_override_in_api");
     }

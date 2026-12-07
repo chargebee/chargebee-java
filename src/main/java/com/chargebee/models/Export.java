@@ -163,6 +163,16 @@ public class Export extends Resource<Export> {
         return new ItemPricesRequest(Method.POST, uri);
     }
 
+    public static FeaturesRequest features() {
+        String uri = uri("exports", "features");
+        return new FeaturesRequest(Method.POST, uri);
+    }
+
+    public static EntitlementsRequest entitlements() {
+        String uri = uri("exports", "entitlements");
+        return new EntitlementsRequest(Method.POST, uri);
+    }
+
     public static AttachedItemsRequest attachedItems() {
         String uri = uri("exports", "attached_items");
         return new AttachedItemsRequest(Method.POST, uri);
@@ -1821,6 +1831,70 @@ public Export waitForExportCompletion()
 
         public EnumFilter<com.chargebee.models.enums.Channel, ItemPricesRequest> itemPriceChannel() {
             return new EnumFilter<com.chargebee.models.enums.Channel, ItemPricesRequest>("item_price[channel]",this);        
+        }
+
+
+        @Override
+        public Params params() {
+            return params;
+        }
+    }
+
+    public static class FeaturesRequest extends Request<FeaturesRequest> {
+
+        private FeaturesRequest(Method httpMeth, String uri) {
+            super(httpMeth, uri);
+        }
+    
+        public StringFilter<FeaturesRequest> featureName() {
+            return new StringFilter<FeaturesRequest>("feature[name]",this).supportsMultiOperators(true);        
+        }
+
+
+        public StringFilter<FeaturesRequest> featureId() {
+            return new StringFilter<FeaturesRequest>("feature[id]",this).supportsMultiOperators(true);        
+        }
+
+
+        public EnumFilter<Feature.Status, FeaturesRequest> featureStatus() {
+            return new EnumFilter<Feature.Status, FeaturesRequest>("feature[status]",this);        
+        }
+
+
+        public EnumFilter<Feature.Type, FeaturesRequest> featureType() {
+            return new EnumFilter<Feature.Type, FeaturesRequest>("feature[type]",this);        
+        }
+
+
+        public BooleanFilter<FeaturesRequest> featureMetered() {
+            return new BooleanFilter<FeaturesRequest>("feature[metered]",this);        
+        }
+
+
+        @Override
+        public Params params() {
+            return params;
+        }
+    }
+
+    public static class EntitlementsRequest extends Request<EntitlementsRequest> {
+
+        private EntitlementsRequest(Method httpMeth, String uri) {
+            super(httpMeth, uri);
+        }
+    
+        public StringFilter<EntitlementsRequest> entitlementFeatureId() {
+            return new StringFilter<EntitlementsRequest>("entitlement[feature_id]",this).supportsMultiOperators(true);        
+        }
+
+
+        public EnumFilter<Entitlement.EntityType, EntitlementsRequest> entitlementEntityType() {
+            return new EnumFilter<Entitlement.EntityType, EntitlementsRequest>("entitlement[entity_type]",this).supportsMultiOperators(true);        
+        }
+
+
+        public StringFilter<EntitlementsRequest> entitlementEntityId() {
+            return new StringFilter<EntitlementsRequest>("entitlement[entity_id]",this).supportsMultiOperators(true);        
         }
 
 

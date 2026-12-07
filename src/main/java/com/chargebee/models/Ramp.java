@@ -103,6 +103,10 @@ public class Ramp extends Resource<Ramp> {
             return optString("description");
         }
 
+        public ProrationType prorationType() {
+            return optEnum("proration_type", ProrationType.class);
+        }
+
         public ChargeOnEvent chargeOnEvent() {
             return optEnum("charge_on_event", ChargeOnEvent.class);
         }
@@ -190,6 +194,10 @@ public class Ramp extends Resource<Ramp> {
             return optString("description");
         }
 
+        public ProrationType prorationType() {
+            return optEnum("proration_type", ProrationType.class);
+        }
+
         public ChargeOnEvent chargeOnEvent() {
             return optEnum("charge_on_event", ChargeOnEvent.class);
         }
@@ -240,6 +248,10 @@ public class Ramp extends Resource<Ramp> {
 
         public String invoiceName() {
             return optString("invoice_name");
+        }
+
+        public String description() {
+            return optString("description");
         }
 
         public Type type() {
@@ -656,6 +668,11 @@ public class Ramp extends Resource<Ramp> {
             paramsV2.addOpt(new CompositeArrayParameter("items_to_add", "description", index), itemsToAddDescription);
             return this;
         }
+        public CreateForSubscriptionRequest itemsToAddProrationType(int index, com.chargebee.models.enums.ProrationType itemsToAddProrationType) {
+            params.addOpt("items_to_add[proration_type][" + index + "]", itemsToAddProrationType);
+            paramsV2.addOpt(new CompositeArrayParameter("items_to_add", "proration_type", index), itemsToAddProrationType);
+            return this;
+        }
         public CreateForSubscriptionRequest itemsToUpdateItemPriceId(int index, String itemsToUpdateItemPriceId) {
             params.add("items_to_update[item_price_id][" + index + "]", itemsToUpdateItemPriceId);
             paramsV2.add(new CompositeArrayParameter("items_to_update", "item_price_id", index), itemsToUpdateItemPriceId);
@@ -709,6 +726,11 @@ public class Ramp extends Resource<Ramp> {
         public CreateForSubscriptionRequest itemsToUpdateDescription(int index, String itemsToUpdateDescription) {
             params.addOpt("items_to_update[description][" + index + "]", itemsToUpdateDescription);
             paramsV2.addOpt(new CompositeArrayParameter("items_to_update", "description", index), itemsToUpdateDescription);
+            return this;
+        }
+        public CreateForSubscriptionRequest itemsToUpdateProrationType(int index, com.chargebee.models.enums.ProrationType itemsToUpdateProrationType) {
+            params.addOpt("items_to_update[proration_type][" + index + "]", itemsToUpdateProrationType);
+            paramsV2.addOpt(new CompositeArrayParameter("items_to_update", "proration_type", index), itemsToUpdateProrationType);
             return this;
         }
         public CreateForSubscriptionRequest itemTierItemPriceId(int index, String itemTierItemPriceId) {
@@ -809,6 +831,11 @@ public class Ramp extends Resource<Ramp> {
         public CreateForSubscriptionRequest discountsToAddItemPriceId(int index, String discountsToAddItemPriceId) {
             params.addOpt("discounts_to_add[item_price_id][" + index + "]", discountsToAddItemPriceId);
             paramsV2.addOpt(new CompositeArrayParameter("discounts_to_add", "item_price_id", index), discountsToAddItemPriceId);
+            return this;
+        }
+        public CreateForSubscriptionRequest discountsToAddDescription(int index, String discountsToAddDescription) {
+            params.addOpt("discounts_to_add[description][" + index + "]", discountsToAddDescription);
+            paramsV2.addOpt(new CompositeArrayParameter("discounts_to_add", "description", index), discountsToAddDescription);
             return this;
         }
         @Override
@@ -959,6 +986,11 @@ public class Ramp extends Resource<Ramp> {
             paramsV2.addOpt(new CompositeArrayParameter("items_to_add", "description", index), itemsToAddDescription);
             return this;
         }
+        public UpdateRequest itemsToAddProrationType(int index, com.chargebee.models.enums.ProrationType itemsToAddProrationType) {
+            params.addOpt("items_to_add[proration_type][" + index + "]", itemsToAddProrationType);
+            paramsV2.addOpt(new CompositeArrayParameter("items_to_add", "proration_type", index), itemsToAddProrationType);
+            return this;
+        }
         public UpdateRequest itemsToUpdateItemPriceId(int index, String itemsToUpdateItemPriceId) {
             params.add("items_to_update[item_price_id][" + index + "]", itemsToUpdateItemPriceId);
             paramsV2.add(new CompositeArrayParameter("items_to_update", "item_price_id", index), itemsToUpdateItemPriceId);
@@ -1012,6 +1044,11 @@ public class Ramp extends Resource<Ramp> {
         public UpdateRequest itemsToUpdateDescription(int index, String itemsToUpdateDescription) {
             params.addOpt("items_to_update[description][" + index + "]", itemsToUpdateDescription);
             paramsV2.addOpt(new CompositeArrayParameter("items_to_update", "description", index), itemsToUpdateDescription);
+            return this;
+        }
+        public UpdateRequest itemsToUpdateProrationType(int index, com.chargebee.models.enums.ProrationType itemsToUpdateProrationType) {
+            params.addOpt("items_to_update[proration_type][" + index + "]", itemsToUpdateProrationType);
+            paramsV2.addOpt(new CompositeArrayParameter("items_to_update", "proration_type", index), itemsToUpdateProrationType);
             return this;
         }
         public UpdateRequest itemTierItemPriceId(int index, String itemTierItemPriceId) {
@@ -1112,6 +1149,11 @@ public class Ramp extends Resource<Ramp> {
         public UpdateRequest discountsToAddItemPriceId(int index, String discountsToAddItemPriceId) {
             params.addOpt("discounts_to_add[item_price_id][" + index + "]", discountsToAddItemPriceId);
             paramsV2.addOpt(new CompositeArrayParameter("discounts_to_add", "item_price_id", index), discountsToAddItemPriceId);
+            return this;
+        }
+        public UpdateRequest discountsToAddDescription(int index, String discountsToAddDescription) {
+            params.addOpt("discounts_to_add[description][" + index + "]", discountsToAddDescription);
+            paramsV2.addOpt(new CompositeArrayParameter("discounts_to_add", "description", index), discountsToAddDescription);
             return this;
         }
         @Override

@@ -138,6 +138,37 @@ public class Coupon extends Resource<Coupon> {
 
     }
 
+    public static class AccountingDetail extends Resource<AccountingDetail> {
+        public AccountingDetail(JSONObject jsonObj) {
+            super(jsonObj);
+        }
+
+        public String sku() {
+            return optString("sku");
+        }
+
+        public String accountingCode() {
+            return optString("accounting_code");
+        }
+
+        public String accountingCategory1() {
+            return optString("accounting_category1");
+        }
+
+        public String accountingCategory2() {
+            return optString("accounting_category2");
+        }
+
+        public String accountingCategory3() {
+            return optString("accounting_category3");
+        }
+
+        public String accountingCategory4() {
+            return optString("accounting_category4");
+        }
+
+    }
+
     public static class CouponConstraint extends Resource<CouponConstraint> {
         public enum EntityType {
              CUSTOMER,
@@ -299,6 +330,10 @@ public class Coupon extends Resource<Coupon> {
 
     public List<Coupon.ItemConstraintCriteria> itemConstraintCriteria() {
         return optList("item_constraint_criteria", Coupon.ItemConstraintCriteria.class);
+    }
+
+    public Coupon.AccountingDetail accountingDetail() {
+        return optSubResource("accounting_detail", Coupon.AccountingDetail.class);
     }
 
     public Integer redemptions() {
@@ -657,6 +692,36 @@ public class Coupon extends Resource<Coupon> {
         }
 
 
+        public CreateForItemsRequest accountingDetailSku(String accountingDetailSku) {
+            params.addOpt("accounting_detail[sku]", accountingDetailSku);
+            return this;
+        }
+        
+        public CreateForItemsRequest accountingDetailAccountingCode(String accountingDetailAccountingCode) {
+            params.addOpt("accounting_detail[accounting_code]", accountingDetailAccountingCode);
+            return this;
+        }
+        
+        public CreateForItemsRequest accountingDetailAccountingCategory1(String accountingDetailAccountingCategory1) {
+            params.addOpt("accounting_detail[accounting_category1]", accountingDetailAccountingCategory1);
+            return this;
+        }
+        
+        public CreateForItemsRequest accountingDetailAccountingCategory2(String accountingDetailAccountingCategory2) {
+            params.addOpt("accounting_detail[accounting_category2]", accountingDetailAccountingCategory2);
+            return this;
+        }
+        
+        public CreateForItemsRequest accountingDetailAccountingCategory3(String accountingDetailAccountingCategory3) {
+            params.addOpt("accounting_detail[accounting_category3]", accountingDetailAccountingCategory3);
+            return this;
+        }
+        
+        public CreateForItemsRequest accountingDetailAccountingCategory4(String accountingDetailAccountingCategory4) {
+            params.addOpt("accounting_detail[accounting_category4]", accountingDetailAccountingCategory4);
+            return this;
+        }
+        
         public CreateForItemsRequest itemConstraintConstraint(int index, ItemConstraint.Constraint itemConstraintConstraint) {
             params.add("item_constraints[constraint][" + index + "]", itemConstraintConstraint);
             return this;
@@ -817,6 +882,36 @@ public class Coupon extends Resource<Coupon> {
         }
 
 
+        public UpdateForItemsRequest accountingDetailSku(String accountingDetailSku) {
+            params.addOpt("accounting_detail[sku]", accountingDetailSku);
+            return this;
+        }
+        
+        public UpdateForItemsRequest accountingDetailAccountingCode(String accountingDetailAccountingCode) {
+            params.addOpt("accounting_detail[accounting_code]", accountingDetailAccountingCode);
+            return this;
+        }
+        
+        public UpdateForItemsRequest accountingDetailAccountingCategory1(String accountingDetailAccountingCategory1) {
+            params.addOpt("accounting_detail[accounting_category1]", accountingDetailAccountingCategory1);
+            return this;
+        }
+        
+        public UpdateForItemsRequest accountingDetailAccountingCategory2(String accountingDetailAccountingCategory2) {
+            params.addOpt("accounting_detail[accounting_category2]", accountingDetailAccountingCategory2);
+            return this;
+        }
+        
+        public UpdateForItemsRequest accountingDetailAccountingCategory3(String accountingDetailAccountingCategory3) {
+            params.addOpt("accounting_detail[accounting_category3]", accountingDetailAccountingCategory3);
+            return this;
+        }
+        
+        public UpdateForItemsRequest accountingDetailAccountingCategory4(String accountingDetailAccountingCategory4) {
+            params.addOpt("accounting_detail[accounting_category4]", accountingDetailAccountingCategory4);
+            return this;
+        }
+        
         public UpdateForItemsRequest itemConstraintConstraint(int index, ItemConstraint.Constraint itemConstraintConstraint) {
             params.add("item_constraints[constraint][" + index + "]", itemConstraintConstraint);
             return this;
