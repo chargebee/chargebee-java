@@ -364,8 +364,8 @@ public class PaymentSource extends Resource<PaymentSource> {
             return optString("original_network_transaction_id");
         }
 
-        public String transactionLinkId() {
-            return optString("transaction_link_id");
+        public String originalMastercardTransactionLinkId() {
+            return optString("original_mastercard_transaction_link_id");
         }
 
     }
@@ -486,10 +486,6 @@ public class PaymentSource extends Resource<PaymentSource> {
 
     public String businessEntityId() {
         return optString("business_entity_id");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     // Operations
@@ -620,12 +616,6 @@ public class PaymentSource extends Resource<PaymentSource> {
         }
 
 
-        public CreateUsingTempTokenRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
-            return this;
-        }
-
-
         public CreateUsingTempTokenRequest replacePrimaryPaymentSource(Boolean replacePrimaryPaymentSource) {
             params.addOpt("replace_primary_payment_source", replacePrimaryPaymentSource);
             return this;
@@ -652,12 +642,6 @@ public class PaymentSource extends Resource<PaymentSource> {
     
         public CreateUsingPermanentTokenRequest customerId(String customerId) {
             params.add("customer_id", customerId);
-            return this;
-        }
-
-
-        public CreateUsingPermanentTokenRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
             return this;
         }
 
@@ -871,12 +855,6 @@ public class PaymentSource extends Resource<PaymentSource> {
         }
 
 
-        public CreateUsingTokenRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
-            return this;
-        }
-
-
         public CreateUsingTokenRequest replacePrimaryPaymentSource(Boolean replacePrimaryPaymentSource) {
             params.addOpt("replace_primary_payment_source", replacePrimaryPaymentSource);
             return this;
@@ -903,12 +881,6 @@ public class PaymentSource extends Resource<PaymentSource> {
     
         public CreateUsingPaymentIntentRequest customerId(String customerId) {
             params.add("customer_id", customerId);
-            return this;
-        }
-
-
-        public CreateUsingPaymentIntentRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
             return this;
         }
 
@@ -978,12 +950,6 @@ public class PaymentSource extends Resource<PaymentSource> {
         }
 
 
-        public CreateVoucherPaymentSourceRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
-            return this;
-        }
-
-
         public CreateVoucherPaymentSourceRequest voucherPaymentSourceVoucherType(com.chargebee.models.enums.VoucherType voucherPaymentSourceVoucherType) {
             params.add("voucher_payment_source[voucher_type]", voucherPaymentSourceVoucherType);
             return this;
@@ -1018,12 +984,6 @@ public class PaymentSource extends Resource<PaymentSource> {
     
         public CreateCardRequest customerId(String customerId) {
             params.add("customer_id", customerId);
-            return this;
-        }
-
-
-        public CreateCardRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
             return this;
         }
 
@@ -1128,12 +1088,6 @@ public class PaymentSource extends Resource<PaymentSource> {
     
         public CreateBankAccountRequest customerId(String customerId) {
             params.add("customer_id", customerId);
-            return this;
-        }
-
-
-        public CreateBankAccountRequest brandId(String brandId) {
-            params.addOpt("brand_id", brandId);
             return this;
         }
 

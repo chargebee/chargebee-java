@@ -13,13 +13,6 @@ import java.util.*;
 
 public class RetrySegment extends Resource<RetrySegment> {
 
-    public enum ConditionLogic {
-        AND,
-        OR,
-        _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
-        java-client version incompatibility. We suggest you to upgrade to the latest version */
-    }
-
     //Constructors
     //============
 
@@ -42,8 +35,8 @@ public class RetrySegment extends Resource<RetrySegment> {
         return optString("name");
     }
 
-    public String invoiceId() {
-        return optString("invoice_id");
+    public RetryType retryType() {
+        return optEnum("retry_type", RetryType.class);
     }
 
     public Boolean enabled() {
@@ -54,12 +47,8 @@ public class RetrySegment extends Resource<RetrySegment> {
         return optInteger("priority");
     }
 
-    public ConditionLogic conditionLogic() {
-        return optEnum("condition_logic", ConditionLogic.class);
-    }
-
-    public JSONArray criteria() {
-        return optJSONArray("criteria");
+    public JSONObject criteria() {
+        return optJSONObject("criteria");
     }
 
     public JSONObject retrySettings() {
@@ -69,31 +58,15 @@ public class RetrySegment extends Resource<RetrySegment> {
     // Operations
     //===========
 
-    public static RetrieveRequest retrieve(String id) {
+    public static Request retrieve(String id) {
         String uri = uri("retry_segments", nullCheck(id));
-        return new RetrieveRequest(Method.GET, uri);
+        return new Request(Method.GET, uri);
     }
 
-
-    // Operation Request Classes
-    //==========================
-
-    public static class RetrieveRequest extends Request<RetrieveRequest> {
-
-        private RetrieveRequest(Method httpMeth, String uri) {
-            super(httpMeth, uri);
-        }
-    
-        public RetrieveRequest invoiceId(String invoiceId) {
-            params.addOpt("invoice_id", invoiceId);
-            return this;
-        }
-
-
-        @Override
-        public Params params() {
-            return params;
-        }
+    public static ListRequest list() {
+        String uri = uri("retry_segments");
+        return new ListRequest(uri);
     }
+
 
 }

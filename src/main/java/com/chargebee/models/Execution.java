@@ -50,10 +50,6 @@ public class Execution extends Resource<Execution> {
         return optJSONObject("error_detail");
     }
 
-    public Timestamp revisionVersion() {
-        return optTimestamp("revision_version");
-    }
-
     // Operations
     //===========
 

@@ -6772,6 +6772,10 @@ public class Subscription extends Resource<Subscription> {
             params.addOpt("coupons[apply_till][" + index + "]", couponApplyTill);
             return this;
         }
+        public ImportForItemsRequest discountDescription(int index, String discountDescription) {
+            params.addOpt("discounts[description][" + index + "]", discountDescription);
+            return this;
+        }
         @Override
         public Params params() {
             return params;

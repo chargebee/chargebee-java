@@ -1215,10 +1215,6 @@ public class Invoice extends Resource<Invoice> {
         return optList("reference_transactions", Invoice.ReferenceTransaction.class);
     }
 
-    public String retrySegmentId() {
-        return optString("retry_segment_id");
-    }
-
     public List<Invoice.DunningAttempt> dunningAttempts() {
         return optList("dunning_attempts", Invoice.DunningAttempt.class);
     }

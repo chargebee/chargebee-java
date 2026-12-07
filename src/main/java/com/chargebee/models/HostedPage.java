@@ -53,6 +53,15 @@ public class HostedPage extends Resource<HostedPage> {
         java-client version incompatibility. We suggest you to upgrade to the latest version */
     }
 
+    public enum PeriodUnit {
+        DAY,
+        WEEK,
+        MONTH,
+        YEAR,
+        _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+        java-client version incompatibility. We suggest you to upgrade to the latest version */
+    }
+
     //Constructors
     //============
 
@@ -1130,6 +1139,12 @@ public class HostedPage extends Resource<HostedPage> {
         }
 
 
+        public CheckoutOneTimeForItemsRequest allowOfflinePaymentMethods(Boolean allowOfflinePaymentMethods) {
+            params.addOpt("allow_offline_payment_methods", allowOfflinePaymentMethods);
+            return this;
+        }
+
+
         public CheckoutOneTimeForItemsRequest customerId(String customerId) {
             params.addOpt("customer[id]", customerId);
             return this;
@@ -2042,7 +2057,7 @@ public class HostedPage extends Resource<HostedPage> {
             params.addOpt("allowed_billing_frequencies[period][" + index + "]", allowedBillingFrequencyPeriod);
             return this;
         }
-        public CheckoutNewForItemsRequest allowedBillingFrequencyPeriodUnit(int index, com.chargebee.models.enums.PeriodUnit allowedBillingFrequencyPeriodUnit) {
+        public CheckoutNewForItemsRequest allowedBillingFrequencyPeriodUnit(int index, HostedPage.PeriodUnit allowedBillingFrequencyPeriodUnit) {
             params.addOpt("allowed_billing_frequencies[period_unit][" + index + "]", allowedBillingFrequencyPeriodUnit);
             return this;
         }
@@ -2722,7 +2737,7 @@ public class HostedPage extends Resource<HostedPage> {
             params.addOpt("allowed_billing_frequencies[period][" + index + "]", allowedBillingFrequencyPeriod);
             return this;
         }
-        public CheckoutExistingForItemsRequest allowedBillingFrequencyPeriodUnit(int index, com.chargebee.models.enums.PeriodUnit allowedBillingFrequencyPeriodUnit) {
+        public CheckoutExistingForItemsRequest allowedBillingFrequencyPeriodUnit(int index, HostedPage.PeriodUnit allowedBillingFrequencyPeriodUnit) {
             params.addOpt("allowed_billing_frequencies[period_unit][" + index + "]", allowedBillingFrequencyPeriodUnit);
             return this;
         }
@@ -3209,7 +3224,7 @@ public class HostedPage extends Resource<HostedPage> {
             params.addOpt("allowed_billing_frequencies[period][" + index + "]", allowedBillingFrequencyPeriod);
             return this;
         }
-        public CheckoutGiftForItemsRequest allowedBillingFrequencyPeriodUnit(int index, com.chargebee.models.enums.PeriodUnit allowedBillingFrequencyPeriodUnit) {
+        public CheckoutGiftForItemsRequest allowedBillingFrequencyPeriodUnit(int index, HostedPage.PeriodUnit allowedBillingFrequencyPeriodUnit) {
             params.addOpt("allowed_billing_frequencies[period_unit][" + index + "]", allowedBillingFrequencyPeriodUnit);
             return this;
         }

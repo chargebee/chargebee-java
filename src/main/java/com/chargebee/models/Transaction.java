@@ -271,6 +271,10 @@ public class Transaction extends Resource<Transaction> {
             return optString("network_transaction_id");
         }
 
+        public String mastercardTransactionLinkId() {
+            return optString("mastercard_transaction_link_id");
+        }
+
         public String originalNetworkTransactionId() {
             return optString("original_network_transaction_id");
         }

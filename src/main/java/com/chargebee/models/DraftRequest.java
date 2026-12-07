@@ -13,6 +13,13 @@ import java.util.*;
 
 public class DraftRequest extends Resource<DraftRequest> {
 
+    public enum Type {
+        CHARGEBEE_API,
+        TOOL,
+        _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+        java-client version incompatibility. We suggest you to upgrade to the latest version */
+    }
+
     public enum Status {
         OPEN,
         EXECUTED,
@@ -93,10 +100,6 @@ public class DraftRequest extends Resource<DraftRequest> {
             return optJSONObject("error_detail");
         }
 
-        public Timestamp revisionVersion() {
-            return optTimestamp("revision_version");
-        }
-
     }
 
     //Constructors
@@ -125,8 +128,12 @@ public class DraftRequest extends Resource<DraftRequest> {
         return optString("request_uri");
     }
 
-    public String operationId() {
-        return reqString("operation_id");
+    public String referenceId() {
+        return reqString("reference_id");
+    }
+
+    public Type type() {
+        return reqEnum("type", Type.class);
     }
 
     public Status status() {
@@ -141,10 +148,6 @@ public class DraftRequest extends Resource<DraftRequest> {
         return reqTimestamp("created_at");
     }
 
-    public Long resourceVersion() {
-        return optLong("resource_version");
-    }
-
     public Timestamp updatedAt() {
         return reqTimestamp("updated_at");
     }
@@ -157,16 +160,16 @@ public class DraftRequest extends Resource<DraftRequest> {
         return optList("validations", DraftRequest.Validation.class);
     }
 
+    public List<DraftRequest.Execution> executions() {
+        return optList("executions", DraftRequest.Execution.class);
+    }
+
     public Boolean hasComments() {
         return optBoolean("has_comments");
     }
 
     public Boolean hasCitations() {
         return optBoolean("has_citations");
-    }
-
-    public List<DraftRequest.Execution> executions() {
-        return optList("executions", DraftRequest.Execution.class);
     }
 
     // Operations
