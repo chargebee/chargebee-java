@@ -346,6 +346,7 @@ public class Ramp {
     private Boolean chargeOnce;
     private ChargeOnOption chargeOnOption;
     private String description;
+    private ProrationType prorationType;
     private ChargeOnEvent chargeOnEvent;
 
     public String getItemPriceId() {
@@ -412,6 +413,10 @@ public class Ramp {
       return description;
     }
 
+    public ProrationType getProrationType() {
+      return prorationType;
+    }
+
     public ChargeOnEvent getChargeOnEvent() {
       return chargeOnEvent;
     }
@@ -466,6 +471,36 @@ public class Ramp {
       public static ChargeOnOption fromString(String value) {
         if (value == null) return _UNKNOWN;
         for (ChargeOnOption enumValue : ChargeOnOption.values()) {
+          if (enumValue.value != null && enumValue.value.equals(value)) {
+            return enumValue;
+          }
+        }
+        return _UNKNOWN;
+      }
+    }
+
+    public enum ProrationType {
+      FULL_TERM("full_term"),
+
+      PARTIAL_TERM("partial_term"),
+
+      NONE("none"),
+
+      /** An enum member indicating that ProrationType was instantiated with an unknown value. */
+      _UNKNOWN(null);
+      private final String value;
+
+      ProrationType(String value) {
+        this.value = value;
+      }
+
+      public String getValue() {
+        return value;
+      }
+
+      public static ProrationType fromString(String value) {
+        if (value == null) return _UNKNOWN;
+        for (ProrationType enumValue : ProrationType.values()) {
           if (enumValue.value != null && enumValue.value.equals(value)) {
             return enumValue;
           }
@@ -550,6 +585,8 @@ public class Ramp {
 
       obj.description = JsonUtil.getString(jsonObj, "description");
 
+      obj.prorationType = ProrationType.fromString(JsonUtil.getString(jsonObj, "proration_type"));
+
       obj.chargeOnEvent = ChargeOnEvent.fromString(JsonUtil.getString(jsonObj, "charge_on_event"));
 
       return obj;
@@ -590,6 +627,8 @@ public class Ramp {
           + chargeOnOption
           + ", description="
           + description
+          + ", prorationType="
+          + prorationType
           + ", chargeOnEvent="
           + chargeOnEvent
           + "}";
@@ -617,6 +656,7 @@ public class Ramp {
           && java.util.Objects.equals(chargeOnce, that.chargeOnce)
           && java.util.Objects.equals(chargeOnOption, that.chargeOnOption)
           && java.util.Objects.equals(description, that.description)
+          && java.util.Objects.equals(prorationType, that.prorationType)
           && java.util.Objects.equals(chargeOnEvent, that.chargeOnEvent);
     }
 
@@ -640,6 +680,7 @@ public class Ramp {
           chargeOnce,
           chargeOnOption,
           description,
+          prorationType,
           chargeOnEvent);
     }
   }
@@ -662,6 +703,7 @@ public class Ramp {
     private Boolean chargeOnce;
     private ChargeOnOption chargeOnOption;
     private String description;
+    private ProrationType prorationType;
     private ChargeOnEvent chargeOnEvent;
 
     public String getItemPriceId() {
@@ -728,6 +770,10 @@ public class Ramp {
       return description;
     }
 
+    public ProrationType getProrationType() {
+      return prorationType;
+    }
+
     public ChargeOnEvent getChargeOnEvent() {
       return chargeOnEvent;
     }
@@ -782,6 +828,36 @@ public class Ramp {
       public static ChargeOnOption fromString(String value) {
         if (value == null) return _UNKNOWN;
         for (ChargeOnOption enumValue : ChargeOnOption.values()) {
+          if (enumValue.value != null && enumValue.value.equals(value)) {
+            return enumValue;
+          }
+        }
+        return _UNKNOWN;
+      }
+    }
+
+    public enum ProrationType {
+      FULL_TERM("full_term"),
+
+      PARTIAL_TERM("partial_term"),
+
+      NONE("none"),
+
+      /** An enum member indicating that ProrationType was instantiated with an unknown value. */
+      _UNKNOWN(null);
+      private final String value;
+
+      ProrationType(String value) {
+        this.value = value;
+      }
+
+      public String getValue() {
+        return value;
+      }
+
+      public static ProrationType fromString(String value) {
+        if (value == null) return _UNKNOWN;
+        for (ProrationType enumValue : ProrationType.values()) {
           if (enumValue.value != null && enumValue.value.equals(value)) {
             return enumValue;
           }
@@ -866,6 +942,8 @@ public class Ramp {
 
       obj.description = JsonUtil.getString(jsonObj, "description");
 
+      obj.prorationType = ProrationType.fromString(JsonUtil.getString(jsonObj, "proration_type"));
+
       obj.chargeOnEvent = ChargeOnEvent.fromString(JsonUtil.getString(jsonObj, "charge_on_event"));
 
       return obj;
@@ -906,6 +984,8 @@ public class Ramp {
           + chargeOnOption
           + ", description="
           + description
+          + ", prorationType="
+          + prorationType
           + ", chargeOnEvent="
           + chargeOnEvent
           + "}";
@@ -933,6 +1013,7 @@ public class Ramp {
           && java.util.Objects.equals(chargeOnce, that.chargeOnce)
           && java.util.Objects.equals(chargeOnOption, that.chargeOnOption)
           && java.util.Objects.equals(description, that.description)
+          && java.util.Objects.equals(prorationType, that.prorationType)
           && java.util.Objects.equals(chargeOnEvent, that.chargeOnEvent);
     }
 
@@ -956,6 +1037,7 @@ public class Ramp {
           chargeOnce,
           chargeOnOption,
           description,
+          prorationType,
           chargeOnEvent);
     }
   }
@@ -1017,6 +1099,7 @@ public class Ramp {
 
     private String id;
     private String invoiceName;
+    private String description;
     private Type type;
     private Double percentage;
     private Long amount;
@@ -1035,6 +1118,10 @@ public class Ramp {
 
     public String getInvoiceName() {
       return invoiceName;
+    }
+
+    public String getDescription() {
+      return description;
     }
 
     public Type getType() {
@@ -1216,6 +1303,8 @@ public class Ramp {
 
       obj.invoiceName = JsonUtil.getString(jsonObj, "invoice_name");
 
+      obj.description = JsonUtil.getString(jsonObj, "description");
+
       obj.type = Type.fromString(JsonUtil.getString(jsonObj, "type"));
 
       obj.percentage = JsonUtil.getDouble(jsonObj, "percentage");
@@ -1248,6 +1337,8 @@ public class Ramp {
           + id
           + ", invoiceName="
           + invoiceName
+          + ", description="
+          + description
           + ", type="
           + type
           + ", percentage="
@@ -1281,6 +1372,7 @@ public class Ramp {
       DiscountsToAdd that = (DiscountsToAdd) o;
       return java.util.Objects.equals(id, that.id)
           && java.util.Objects.equals(invoiceName, that.invoiceName)
+          && java.util.Objects.equals(description, that.description)
           && java.util.Objects.equals(type, that.type)
           && java.util.Objects.equals(percentage, that.percentage)
           && java.util.Objects.equals(amount, that.amount)
@@ -1300,6 +1392,7 @@ public class Ramp {
       return java.util.Objects.hash(
           id,
           invoiceName,
+          description,
           type,
           percentage,
           amount,

@@ -532,6 +532,8 @@ public final class RampCreateForSubscriptionParams {
 
     private final String description;
 
+    private final ProrationType prorationType;
+
     private ItemsToAddParams(ItemsToAddBuilder builder) {
 
       this.itemPriceId = builder.itemPriceId;
@@ -555,6 +557,8 @@ public final class RampCreateForSubscriptionParams {
       this.chargeOnOption = builder.chargeOnOption;
 
       this.description = builder.description;
+
+      this.prorationType = builder.prorationType;
     }
 
     public String getItemPriceId() {
@@ -599,6 +603,10 @@ public final class RampCreateForSubscriptionParams {
 
     public String getDescription() {
       return description;
+    }
+
+    public ProrationType getProrationType() {
+      return prorationType;
     }
 
     /** Get the form data for this request. */
@@ -660,6 +668,11 @@ public final class RampCreateForSubscriptionParams {
         formData.put("description", this.description);
       }
 
+      if (this.prorationType != null) {
+
+        formData.put("proration_type", this.prorationType);
+      }
+
       return formData;
     }
 
@@ -692,6 +705,8 @@ public final class RampCreateForSubscriptionParams {
       private ChargeOnOption chargeOnOption;
 
       private String description;
+
+      private ProrationType prorationType;
 
       private ItemsToAddBuilder() {}
 
@@ -747,6 +762,11 @@ public final class RampCreateForSubscriptionParams {
 
       public ItemsToAddBuilder description(String value) {
         this.description = value;
+        return this;
+      }
+
+      public ItemsToAddBuilder prorationType(ProrationType value) {
+        this.prorationType = value;
         return this;
       }
 
@@ -814,6 +834,36 @@ public final class RampCreateForSubscriptionParams {
         return _UNKNOWN;
       }
     }
+
+    public enum ProrationType {
+      FULL_TERM("full_term"),
+
+      PARTIAL_TERM("partial_term"),
+
+      NONE("none"),
+
+      /** An enum member indicating that ProrationType was instantiated with an unknown value. */
+      _UNKNOWN(null);
+      private final String value;
+
+      ProrationType(String value) {
+        this.value = value;
+      }
+
+      public String getValue() {
+        return value;
+      }
+
+      public static ProrationType fromString(String value) {
+        if (value == null) return _UNKNOWN;
+        for (ProrationType enumValue : ProrationType.values()) {
+          if (enumValue.value != null && enumValue.value.equals(value)) {
+            return enumValue;
+          }
+        }
+        return _UNKNOWN;
+      }
+    }
   }
 
   public static final class ItemsToUpdateParams {
@@ -840,6 +890,8 @@ public final class RampCreateForSubscriptionParams {
 
     private final String description;
 
+    private final ProrationType prorationType;
+
     private ItemsToUpdateParams(ItemsToUpdateBuilder builder) {
 
       this.itemPriceId = builder.itemPriceId;
@@ -863,6 +915,8 @@ public final class RampCreateForSubscriptionParams {
       this.chargeOnOption = builder.chargeOnOption;
 
       this.description = builder.description;
+
+      this.prorationType = builder.prorationType;
     }
 
     public String getItemPriceId() {
@@ -907,6 +961,10 @@ public final class RampCreateForSubscriptionParams {
 
     public String getDescription() {
       return description;
+    }
+
+    public ProrationType getProrationType() {
+      return prorationType;
     }
 
     /** Get the form data for this request. */
@@ -968,6 +1026,11 @@ public final class RampCreateForSubscriptionParams {
         formData.put("description", this.description);
       }
 
+      if (this.prorationType != null) {
+
+        formData.put("proration_type", this.prorationType);
+      }
+
       return formData;
     }
 
@@ -1000,6 +1063,8 @@ public final class RampCreateForSubscriptionParams {
       private ChargeOnOption chargeOnOption;
 
       private String description;
+
+      private ProrationType prorationType;
 
       private ItemsToUpdateBuilder() {}
 
@@ -1055,6 +1120,11 @@ public final class RampCreateForSubscriptionParams {
 
       public ItemsToUpdateBuilder description(String value) {
         this.description = value;
+        return this;
+      }
+
+      public ItemsToUpdateBuilder prorationType(ProrationType value) {
+        this.prorationType = value;
         return this;
       }
 
@@ -1115,6 +1185,36 @@ public final class RampCreateForSubscriptionParams {
       public static ChargeOnOption fromString(String value) {
         if (value == null) return _UNKNOWN;
         for (ChargeOnOption enumValue : ChargeOnOption.values()) {
+          if (enumValue.value != null && enumValue.value.equals(value)) {
+            return enumValue;
+          }
+        }
+        return _UNKNOWN;
+      }
+    }
+
+    public enum ProrationType {
+      FULL_TERM("full_term"),
+
+      PARTIAL_TERM("partial_term"),
+
+      NONE("none"),
+
+      /** An enum member indicating that ProrationType was instantiated with an unknown value. */
+      _UNKNOWN(null);
+      private final String value;
+
+      ProrationType(String value) {
+        this.value = value;
+      }
+
+      public String getValue() {
+        return value;
+      }
+
+      public static ProrationType fromString(String value) {
+        if (value == null) return _UNKNOWN;
+        for (ProrationType enumValue : ProrationType.values()) {
           if (enumValue.value != null && enumValue.value.equals(value)) {
             return enumValue;
           }
@@ -1450,6 +1550,8 @@ public final class RampCreateForSubscriptionParams {
 
     private final String itemPriceId;
 
+    private final String description;
+
     private DiscountsToAddParams(DiscountsToAddBuilder builder) {
 
       this.applyOn = builder.applyOn;
@@ -1469,6 +1571,8 @@ public final class RampCreateForSubscriptionParams {
       this.includedInMrr = builder.includedInMrr;
 
       this.itemPriceId = builder.itemPriceId;
+
+      this.description = builder.description;
     }
 
     public ApplyOn getApplyOn() {
@@ -1505,6 +1609,10 @@ public final class RampCreateForSubscriptionParams {
 
     public String getItemPriceId() {
       return itemPriceId;
+    }
+
+    public String getDescription() {
+      return description;
     }
 
     /** Get the form data for this request. */
@@ -1556,6 +1664,11 @@ public final class RampCreateForSubscriptionParams {
         formData.put("item_price_id", this.itemPriceId);
       }
 
+      if (this.description != null) {
+
+        formData.put("description", this.description);
+      }
+
       return formData;
     }
 
@@ -1584,6 +1697,8 @@ public final class RampCreateForSubscriptionParams {
       private Boolean includedInMrr;
 
       private String itemPriceId;
+
+      private String description;
 
       private DiscountsToAddBuilder() {}
 
@@ -1629,6 +1744,11 @@ public final class RampCreateForSubscriptionParams {
 
       public DiscountsToAddBuilder itemPriceId(String value) {
         this.itemPriceId = value;
+        return this;
+      }
+
+      public DiscountsToAddBuilder description(String value) {
+        this.description = value;
         return this;
       }
 

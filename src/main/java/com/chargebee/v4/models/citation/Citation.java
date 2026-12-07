@@ -15,10 +15,10 @@ public class Citation {
 
   private String id;
   private String paramName;
-  private String authorName;
+  private String content;
   private ConfidenceLevel confidenceLevel;
+  private String authorName;
   private Timestamp createdAt;
-  private java.util.Map<String, Object> content;
 
   public String getId() {
     return id;
@@ -28,20 +28,20 @@ public class Citation {
     return paramName;
   }
 
-  public String getAuthorName() {
-    return authorName;
+  public String getContent() {
+    return content;
   }
 
   public ConfidenceLevel getConfidenceLevel() {
     return confidenceLevel;
   }
 
-  public Timestamp getCreatedAt() {
-    return createdAt;
+  public String getAuthorName() {
+    return authorName;
   }
 
-  public java.util.Map<String, Object> getContent() {
-    return content;
+  public Timestamp getCreatedAt() {
+    return createdAt;
   }
 
   public enum ConfidenceLevel {
@@ -91,18 +91,14 @@ public class Citation {
 
     obj.paramName = JsonUtil.getString(jsonObj, "param_name");
 
-    obj.authorName = JsonUtil.getString(jsonObj, "author_name");
+    obj.content = JsonUtil.getString(jsonObj, "content");
 
     obj.confidenceLevel =
         ConfidenceLevel.fromString(JsonUtil.getString(jsonObj, "confidence_level"));
 
-    obj.createdAt = JsonUtil.getTimestamp(jsonObj, "created_at");
+    obj.authorName = JsonUtil.getString(jsonObj, "author_name");
 
-    JsonObject __contentObj = JsonUtil.getJsonObject(jsonObj, "content");
-    obj.content =
-        __contentObj != null
-            ? JsonUtil.parseJsonObjectToMap(__contentObj)
-            : new java.util.HashMap<>();
+    obj.createdAt = JsonUtil.getTimestamp(jsonObj, "created_at");
 
     return obj;
   }
@@ -114,14 +110,14 @@ public class Citation {
         + id
         + ", paramName="
         + paramName
-        + ", authorName="
-        + authorName
-        + ", confidenceLevel="
-        + confidenceLevel
-        + ", createdAt="
-        + createdAt
         + ", content="
         + content
+        + ", confidenceLevel="
+        + confidenceLevel
+        + ", authorName="
+        + authorName
+        + ", createdAt="
+        + createdAt
         + "}";
   }
 
@@ -133,15 +129,15 @@ public class Citation {
     Citation that = (Citation) o;
     return java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(paramName, that.paramName)
-        && java.util.Objects.equals(authorName, that.authorName)
+        && java.util.Objects.equals(content, that.content)
         && java.util.Objects.equals(confidenceLevel, that.confidenceLevel)
-        && java.util.Objects.equals(createdAt, that.createdAt)
-        && java.util.Objects.equals(content, that.content);
+        && java.util.Objects.equals(authorName, that.authorName)
+        && java.util.Objects.equals(createdAt, that.createdAt);
   }
 
   @Override
   public int hashCode() {
 
-    return java.util.Objects.hash(id, paramName, authorName, confidenceLevel, createdAt, content);
+    return java.util.Objects.hash(id, paramName, content, confidenceLevel, authorName, createdAt);
   }
 }

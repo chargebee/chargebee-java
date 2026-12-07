@@ -29,7 +29,6 @@ public class PaymentSource {
   private java.util.Map<String, Object> vaultToken;
   private Boolean deleted;
   private String businessEntityId;
-  private String brandId;
   private Card card;
   private BankAccount bankAccount;
   private Boleto boleto;
@@ -100,10 +99,6 @@ public class PaymentSource {
 
   public String getBusinessEntityId() {
     return businessEntityId;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public Card getCard() {
@@ -535,8 +530,6 @@ public class PaymentSource {
 
     obj.businessEntityId = JsonUtil.getString(jsonObj, "business_entity_id");
 
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
-
     JsonObject __cardObj = JsonUtil.getJsonObject(jsonObj, "card");
     if (__cardObj != null) {
       obj.card = Card.fromJson(__cardObj);
@@ -628,8 +621,6 @@ public class PaymentSource {
         + deleted
         + ", businessEntityId="
         + businessEntityId
-        + ", brandId="
-        + brandId
         + ", card="
         + card
         + ", bankAccount="
@@ -676,7 +667,6 @@ public class PaymentSource {
         && java.util.Objects.equals(vaultToken, that.vaultToken)
         && java.util.Objects.equals(deleted, that.deleted)
         && java.util.Objects.equals(businessEntityId, that.businessEntityId)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(card, that.card)
         && java.util.Objects.equals(bankAccount, that.bankAccount)
         && java.util.Objects.equals(boleto, that.boleto)
@@ -709,7 +699,6 @@ public class PaymentSource {
         vaultToken,
         deleted,
         businessEntityId,
-        brandId,
         card,
         bankAccount,
         boleto,
@@ -1951,14 +1940,14 @@ public class PaymentSource {
   public static class NetworkTransactionReference {
 
     private String originalNetworkTransactionId;
-    private String transactionLinkId;
+    private String originalMastercardTransactionLinkId;
 
     public String getOriginalNetworkTransactionId() {
       return originalNetworkTransactionId;
     }
 
-    public String getTransactionLinkId() {
-      return transactionLinkId;
+    public String getOriginalMastercardTransactionLinkId() {
+      return originalMastercardTransactionLinkId;
     }
 
     public static NetworkTransactionReference fromJson(String json) {
@@ -1975,7 +1964,8 @@ public class PaymentSource {
       obj.originalNetworkTransactionId =
           JsonUtil.getString(jsonObj, "original_network_transaction_id");
 
-      obj.transactionLinkId = JsonUtil.getString(jsonObj, "transaction_link_id");
+      obj.originalMastercardTransactionLinkId =
+          JsonUtil.getString(jsonObj, "original_mastercard_transaction_link_id");
 
       return obj;
     }
@@ -1985,8 +1975,8 @@ public class PaymentSource {
       return "NetworkTransactionReference{"
           + "originalNetworkTransactionId="
           + originalNetworkTransactionId
-          + ", transactionLinkId="
-          + transactionLinkId
+          + ", originalMastercardTransactionLinkId="
+          + originalMastercardTransactionLinkId
           + "}";
     }
 
@@ -1998,13 +1988,15 @@ public class PaymentSource {
       NetworkTransactionReference that = (NetworkTransactionReference) o;
       return java.util.Objects.equals(
               originalNetworkTransactionId, that.originalNetworkTransactionId)
-          && java.util.Objects.equals(transactionLinkId, that.transactionLinkId);
+          && java.util.Objects.equals(
+              originalMastercardTransactionLinkId, that.originalMastercardTransactionLinkId);
     }
 
     @Override
     public int hashCode() {
 
-      return java.util.Objects.hash(originalNetworkTransactionId, transactionLinkId);
+      return java.util.Objects.hash(
+          originalNetworkTransactionId, originalMastercardTransactionLinkId);
     }
   }
 }

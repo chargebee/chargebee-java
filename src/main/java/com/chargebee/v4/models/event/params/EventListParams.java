@@ -638,6 +638,8 @@ public final class EventListParams {
 
     DUNNING_UPDATED("dunning_updated"),
 
+    RETRY_SEGMENT_ASSIGNED("retry_segment_assigned"),
+
     PAYMENT_REFUNDED("payment_refunded"),
 
     REFUND_FAILED("refund_failed"),
@@ -1207,6 +1209,8 @@ public final class EventListParams {
     PAYMENT_FAILED("payment_failed"),
 
     DUNNING_UPDATED("dunning_updated"),
+
+    RETRY_SEGMENT_ASSIGNED("retry_segment_assigned"),
 
     PAYMENT_REFUNDED("payment_refunded"),
 
@@ -1778,6 +1782,8 @@ public final class EventListParams {
 
     DUNNING_UPDATED("dunning_updated"),
 
+    RETRY_SEGMENT_ASSIGNED("retry_segment_assigned"),
+
     PAYMENT_REFUNDED("payment_refunded"),
 
     REFUND_FAILED("refund_failed"),
@@ -2347,6 +2353,8 @@ public final class EventListParams {
     PAYMENT_FAILED("payment_failed"),
 
     DUNNING_UPDATED("dunning_updated"),
+
+    RETRY_SEGMENT_ASSIGNED("retry_segment_assigned"),
 
     PAYMENT_REFUNDED("payment_refunded"),
 
@@ -3219,6 +3227,8 @@ public final class EventListParams {
     PAYMENT_FAILED("payment_failed"),
 
     DUNNING_UPDATED("dunning_updated"),
+
+    RETRY_SEGMENT_ASSIGNED("retry_segment_assigned"),
 
     PAYMENT_REFUNDED("payment_refunded"),
 

@@ -17,11 +17,11 @@ public class DraftRequest {
   private String id;
   private String pathParam;
   private String requestUri;
-  private String operationId;
+  private String referenceId;
+  private Type type;
   private Status status;
   private Timestamp executedAt;
   private Timestamp createdAt;
-  private Long resourceVersion;
   private Timestamp updatedAt;
   private Boolean hasComments;
   private Boolean hasCitations;
@@ -41,8 +41,12 @@ public class DraftRequest {
     return requestUri;
   }
 
-  public String getOperationId() {
-    return operationId;
+  public String getReferenceId() {
+    return referenceId;
+  }
+
+  public Type getType() {
+    return type;
   }
 
   public Status getStatus() {
@@ -55,10 +59,6 @@ public class DraftRequest {
 
   public Timestamp getCreatedAt() {
     return createdAt;
-  }
-
-  public Long getResourceVersion() {
-    return resourceVersion;
   }
 
   public Timestamp getUpdatedAt() {
@@ -83,6 +83,34 @@ public class DraftRequest {
 
   public List<Executions> getExecutions() {
     return executions;
+  }
+
+  public enum Type {
+    CHARGEBEE_API("chargebee_api"),
+
+    TOOL("tool"),
+
+    /** An enum member indicating that Type was instantiated with an unknown value. */
+    _UNKNOWN(null);
+    private final String value;
+
+    Type(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    public static Type fromString(String value) {
+      if (value == null) return _UNKNOWN;
+      for (Type enumValue : Type.values()) {
+        if (enumValue.value != null && enumValue.value.equals(value)) {
+          return enumValue;
+        }
+      }
+      return _UNKNOWN;
+    }
   }
 
   public enum Status {
@@ -130,15 +158,15 @@ public class DraftRequest {
 
     obj.requestUri = JsonUtil.getString(jsonObj, "request_uri");
 
-    obj.operationId = JsonUtil.getString(jsonObj, "operation_id");
+    obj.referenceId = JsonUtil.getString(jsonObj, "reference_id");
+
+    obj.type = Type.fromString(JsonUtil.getString(jsonObj, "type"));
 
     obj.status = Status.fromString(JsonUtil.getString(jsonObj, "status"));
 
     obj.executedAt = JsonUtil.getTimestamp(jsonObj, "executed_at");
 
     obj.createdAt = JsonUtil.getTimestamp(jsonObj, "created_at");
-
-    obj.resourceVersion = JsonUtil.getLong(jsonObj, "resource_version");
 
     obj.updatedAt = JsonUtil.getTimestamp(jsonObj, "updated_at");
 
@@ -169,16 +197,16 @@ public class DraftRequest {
         + pathParam
         + ", requestUri="
         + requestUri
-        + ", operationId="
-        + operationId
+        + ", referenceId="
+        + referenceId
+        + ", type="
+        + type
         + ", status="
         + status
         + ", executedAt="
         + executedAt
         + ", createdAt="
         + createdAt
-        + ", resourceVersion="
-        + resourceVersion
         + ", updatedAt="
         + updatedAt
         + ", hasComments="
@@ -203,11 +231,11 @@ public class DraftRequest {
     return java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(pathParam, that.pathParam)
         && java.util.Objects.equals(requestUri, that.requestUri)
-        && java.util.Objects.equals(operationId, that.operationId)
+        && java.util.Objects.equals(referenceId, that.referenceId)
+        && java.util.Objects.equals(type, that.type)
         && java.util.Objects.equals(status, that.status)
         && java.util.Objects.equals(executedAt, that.executedAt)
         && java.util.Objects.equals(createdAt, that.createdAt)
-        && java.util.Objects.equals(resourceVersion, that.resourceVersion)
         && java.util.Objects.equals(updatedAt, that.updatedAt)
         && java.util.Objects.equals(hasComments, that.hasComments)
         && java.util.Objects.equals(hasCitations, that.hasCitations)
@@ -223,11 +251,11 @@ public class DraftRequest {
         id,
         pathParam,
         requestUri,
-        operationId,
+        referenceId,
+        type,
         status,
         executedAt,
         createdAt,
-        resourceVersion,
         updatedAt,
         hasComments,
         hasCitations,
@@ -402,7 +430,6 @@ public class DraftRequest {
     private Timestamp createdAt;
     private java.util.Map<String, Object> result;
     private java.util.Map<String, Object> errorDetail;
-    private Timestamp revisionVersion;
 
     public Status getStatus() {
       return status;
@@ -418,10 +445,6 @@ public class DraftRequest {
 
     public java.util.Map<String, Object> getErrorDetail() {
       return errorDetail;
-    }
-
-    public Timestamp getRevisionVersion() {
-      return revisionVersion;
     }
 
     public enum Status {
@@ -479,8 +502,6 @@ public class DraftRequest {
               ? JsonUtil.parseJsonObjectToMap(__errorDetailObj)
               : new java.util.HashMap<>();
 
-      obj.revisionVersion = JsonUtil.getTimestamp(jsonObj, "revision_version");
-
       return obj;
     }
 
@@ -495,8 +516,6 @@ public class DraftRequest {
           + result
           + ", errorDetail="
           + errorDetail
-          + ", revisionVersion="
-          + revisionVersion
           + "}";
     }
 
@@ -509,14 +528,13 @@ public class DraftRequest {
       return java.util.Objects.equals(status, that.status)
           && java.util.Objects.equals(createdAt, that.createdAt)
           && java.util.Objects.equals(result, that.result)
-          && java.util.Objects.equals(errorDetail, that.errorDetail)
-          && java.util.Objects.equals(revisionVersion, that.revisionVersion);
+          && java.util.Objects.equals(errorDetail, that.errorDetail);
     }
 
     @Override
     public int hashCode() {
 
-      return java.util.Objects.hash(status, createdAt, result, errorDetail, revisionVersion);
+      return java.util.Objects.hash(status, createdAt, result, errorDetail);
     }
   }
 }

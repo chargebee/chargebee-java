@@ -17,7 +17,6 @@ public class Execution {
   private Timestamp createdAt;
   private java.util.Map<String, Object> result;
   private java.util.Map<String, Object> errorDetail;
-  private Timestamp revisionVersion;
 
   public Status getStatus() {
     return status;
@@ -33,10 +32,6 @@ public class Execution {
 
   public java.util.Map<String, Object> getErrorDetail() {
     return errorDetail;
-  }
-
-  public Timestamp getRevisionVersion() {
-    return revisionVersion;
   }
 
   public enum Status {
@@ -94,8 +89,6 @@ public class Execution {
             ? JsonUtil.parseJsonObjectToMap(__errorDetailObj)
             : new java.util.HashMap<>();
 
-    obj.revisionVersion = JsonUtil.getTimestamp(jsonObj, "revision_version");
-
     return obj;
   }
 
@@ -110,8 +103,6 @@ public class Execution {
         + result
         + ", errorDetail="
         + errorDetail
-        + ", revisionVersion="
-        + revisionVersion
         + "}";
   }
 
@@ -124,13 +115,12 @@ public class Execution {
     return java.util.Objects.equals(status, that.status)
         && java.util.Objects.equals(createdAt, that.createdAt)
         && java.util.Objects.equals(result, that.result)
-        && java.util.Objects.equals(errorDetail, that.errorDetail)
-        && java.util.Objects.equals(revisionVersion, that.revisionVersion);
+        && java.util.Objects.equals(errorDetail, that.errorDetail);
   }
 
   @Override
   public int hashCode() {
 
-    return java.util.Objects.hash(status, createdAt, result, errorDetail, revisionVersion);
+    return java.util.Objects.hash(status, createdAt, result, errorDetail);
   }
 }

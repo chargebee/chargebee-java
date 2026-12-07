@@ -36,6 +36,8 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
   private final String passThruContent;
 
+  private final Boolean allowOfflinePaymentMethods;
+
   private final CustomerParams customer;
 
   private final InvoiceParams invoice;
@@ -78,6 +80,8 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
     this.cancelUrl = builder.cancelUrl;
 
     this.passThruContent = builder.passThruContent;
+
+    this.allowOfflinePaymentMethods = builder.allowOfflinePaymentMethods;
 
     this.customer = builder.customer;
 
@@ -138,6 +142,10 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
   public String getPassThruContent() {
     return passThruContent;
+  }
+
+  public Boolean getAllowOfflinePaymentMethods() {
+    return allowOfflinePaymentMethods;
   }
 
   public CustomerParams getCustomer() {
@@ -232,6 +240,11 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
     if (this.passThruContent != null) {
 
       formData.put("pass_thru_content", this.passThruContent);
+    }
+
+    if (this.allowOfflinePaymentMethods != null) {
+
+      formData.put("allow_offline_payment_methods", this.allowOfflinePaymentMethods);
     }
 
     if (this.customer != null) {
@@ -390,6 +403,8 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
     private String passThruContent;
 
+    private Boolean allowOfflinePaymentMethods;
+
     private CustomerParams customer;
 
     private InvoiceParams invoice;
@@ -460,6 +475,11 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
     public HostedPageCheckoutOneTimeForItemsBuilder passThruContent(String value) {
       this.passThruContent = value;
+      return this;
+    }
+
+    public HostedPageCheckoutOneTimeForItemsBuilder allowOfflinePaymentMethods(Boolean value) {
+      this.allowOfflinePaymentMethods = value;
       return this;
     }
 

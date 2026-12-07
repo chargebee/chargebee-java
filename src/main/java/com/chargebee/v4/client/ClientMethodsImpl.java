@@ -14,6 +14,8 @@ import com.chargebee.v4.services.PromotionalGrantService;
 
 import com.chargebee.v4.services.Pc2MigrationService;
 
+import com.chargebee.v4.services.SubscriptionCreditRateService;
+
 import com.chargebee.v4.services.LedgerAccountBalanceService;
 
 import com.chargebee.v4.services.QuoteService;
@@ -29,6 +31,8 @@ import com.chargebee.v4.services.OrderService;
 import com.chargebee.v4.services.ItemService;
 
 import com.chargebee.v4.services.CollectionsPaymentPromiseService;
+
+import com.chargebee.v4.services.PreferenceService;
 
 import com.chargebee.v4.services.RampService;
 
@@ -76,6 +80,8 @@ import com.chargebee.v4.services.ResourceMigrationService;
 
 import com.chargebee.v4.services.ProductService;
 
+import com.chargebee.v4.services.PreferenceDefinitionService;
+
 import com.chargebee.v4.services.CouponCodeService;
 
 import com.chargebee.v4.services.AddressService;
@@ -113,6 +119,8 @@ import com.chargebee.v4.services.QuoteEntitlementService;
 import com.chargebee.v4.services.TimeMachineService;
 
 import com.chargebee.v4.services.InAppSubscriptionService;
+
+import com.chargebee.v4.services.CreditRateService;
 
 import com.chargebee.v4.services.CreditNoteService;
 
@@ -200,6 +208,8 @@ import com.chargebee.v4.services.PurchaseService;
 
 import com.chargebee.v4.services.ItemFamilyService;
 
+import com.chargebee.v4.services.InvoiceRetryContextService;
+
 import com.chargebee.v4.services.SubscriptionEntitlementService;
 
 import com.chargebee.v4.services.EntitlementOverrideService;
@@ -256,6 +266,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   }
 
   @Override
+  public SubscriptionCreditRateService subscriptionCreditRates() {
+    return getServiceRegistry().subscriptionCreditRates();
+  }
+
+  @Override
   public LedgerAccountBalanceService ledgerAccountBalances() {
     return getServiceRegistry().ledgerAccountBalances();
   }
@@ -293,6 +308,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   @Override
   public CollectionsPaymentPromiseService collectionsPaymentPromises() {
     return getServiceRegistry().collectionsPaymentPromises();
+  }
+
+  @Override
+  public PreferenceService preferences() {
+    return getServiceRegistry().preferences();
   }
 
   @Override
@@ -411,6 +431,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   }
 
   @Override
+  public PreferenceDefinitionService preferenceDefinitions() {
+    return getServiceRegistry().preferenceDefinitions();
+  }
+
+  @Override
   public CouponCodeService couponCodes() {
     return getServiceRegistry().couponCodes();
   }
@@ -503,6 +528,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   @Override
   public InAppSubscriptionService inAppSubscriptions() {
     return getServiceRegistry().inAppSubscriptions();
+  }
+
+  @Override
+  public CreditRateService creditRates() {
+    return getServiceRegistry().creditRates();
   }
 
   @Override
@@ -718,6 +748,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   @Override
   public ItemFamilyService itemFamilies() {
     return getServiceRegistry().itemFamilies();
+  }
+
+  @Override
+  public InvoiceRetryContextService invoiceRetryContexts() {
+    return getServiceRegistry().invoiceRetryContexts();
   }
 
   @Override

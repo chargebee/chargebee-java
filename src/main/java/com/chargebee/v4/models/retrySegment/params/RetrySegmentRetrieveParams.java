@@ -43,11 +43,6 @@ public final class RetrySegmentRetrieveParams {
 
     private RetrySegmentRetrieveBuilder() {}
 
-    public RetrySegmentRetrieveBuilder invoiceId(String value) {
-      queryParams.put("invoice_id", value);
-      return this;
-    }
-
     public RetrySegmentRetrieveParams build() {
       return new RetrySegmentRetrieveParams(this);
     }
