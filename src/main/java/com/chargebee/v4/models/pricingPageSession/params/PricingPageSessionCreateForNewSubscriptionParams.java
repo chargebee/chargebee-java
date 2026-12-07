@@ -20,11 +20,11 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
 
   private final String businessEntityId;
 
-  private final String brandId;
-
   private final Boolean autoSelectLocalCurrency;
 
   private final java.util.Map<String, Object> custom;
+
+  private final String locale;
 
   private final PricingPageParams pricingPage;
 
@@ -47,11 +47,11 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
 
     this.businessEntityId = builder.businessEntityId;
 
-    this.brandId = builder.brandId;
-
     this.autoSelectLocalCurrency = builder.autoSelectLocalCurrency;
 
     this.custom = builder.custom;
+
+    this.locale = builder.locale;
 
     this.pricingPage = builder.pricingPage;
 
@@ -76,16 +76,16 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
     return businessEntityId;
   }
 
-  public String getBrandId() {
-    return brandId;
-  }
-
   public Boolean getAutoSelectLocalCurrency() {
     return autoSelectLocalCurrency;
   }
 
   public java.util.Map<String, Object> getCustom() {
     return custom;
+  }
+
+  public String getLocale() {
+    return locale;
   }
 
   public PricingPageParams getPricingPage() {
@@ -130,11 +130,6 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
       formData.put("business_entity_id", this.businessEntityId);
     }
 
-    if (this.brandId != null) {
-
-      formData.put("brand_id", this.brandId);
-    }
-
     if (this.autoSelectLocalCurrency != null) {
 
       formData.put("auto_select_local_currency", this.autoSelectLocalCurrency);
@@ -143,6 +138,11 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
     if (this.custom != null) {
 
       formData.put("custom", JsonUtil.toJson(this.custom));
+    }
+
+    if (this.locale != null) {
+
+      formData.put("locale", this.locale);
     }
 
     if (this.pricingPage != null) {
@@ -235,11 +235,11 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
 
     private String businessEntityId;
 
-    private String brandId;
-
     private Boolean autoSelectLocalCurrency;
 
     private java.util.Map<String, Object> custom;
+
+    private String locale;
 
     private PricingPageParams pricingPage;
 
@@ -267,11 +267,6 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
       return this;
     }
 
-    public PricingPageSessionCreateForNewSubscriptionBuilder brandId(String value) {
-      this.brandId = value;
-      return this;
-    }
-
     public PricingPageSessionCreateForNewSubscriptionBuilder autoSelectLocalCurrency(
         Boolean value) {
       this.autoSelectLocalCurrency = value;
@@ -281,6 +276,11 @@ public final class PricingPageSessionCreateForNewSubscriptionParams {
     public PricingPageSessionCreateForNewSubscriptionBuilder custom(
         java.util.Map<String, Object> value) {
       this.custom = value;
+      return this;
+    }
+
+    public PricingPageSessionCreateForNewSubscriptionBuilder locale(String value) {
+      this.locale = value;
       return this;
     }
 

@@ -12,21 +12,18 @@ import com.google.gson.JsonObject;
 
 public class PreferenceVariant {
 
-  @Deprecated private String value;
-  @Deprecated private Boolean allowOverrideInInterface;
-  @Deprecated private Boolean allowOverrideInApi;
+  private String value;
+  private Boolean allowOverrideInInterface;
+  private Boolean allowOverrideInApi;
 
-  @Deprecated
   public String getValue() {
     return value;
   }
 
-  @Deprecated
   public Boolean getAllowOverrideInInterface() {
     return allowOverrideInInterface;
   }
 
-  @Deprecated
   public Boolean getAllowOverrideInApi() {
     return allowOverrideInApi;
   }

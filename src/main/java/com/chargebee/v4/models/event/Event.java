@@ -320,6 +320,8 @@ public class Event {
 
     DUNNING_UPDATED("dunning_updated"),
 
+    RETRY_SEGMENT_ASSIGNED("retry_segment_assigned"),
+
     PAYMENT_REFUNDED("payment_refunded"),
 
     REFUND_FAILED("refund_failed"),

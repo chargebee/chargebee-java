@@ -13,7 +13,9 @@ import com.chargebee.v4.exceptions.ChargebeeException;
 import com.chargebee.v4.transport.Response;
 import java.util.concurrent.CompletableFuture;
 
-import com.chargebee.v4.models.retrySegment.params.RetrySegmentRetrieveParams;
+import com.chargebee.v4.models.retrySegment.params.RetrySegmentListParams;
+
+import com.chargebee.v4.models.retrySegment.responses.RetrySegmentListResponse;
 
 import com.chargebee.v4.models.retrySegment.responses.RetrySegmentRetrieveResponse;
 
@@ -52,6 +54,61 @@ public final class RetrySegmentService extends BaseService<RetrySegmentService> 
 
   // === Operations ===
 
+  /** list a retrySegment using immutable params (executes immediately) - returns raw Response. */
+  Response listRaw(RetrySegmentListParams params) throws ChargebeeException {
+
+    return get(
+        "retrySegment", "list", "/retry_segments", params != null ? params.toQueryParams() : null);
+  }
+
+  /** list a retrySegment without params (executes immediately) - returns raw Response. */
+  Response listRaw() throws ChargebeeException {
+
+    return get("retrySegment", "list", "/retry_segments", null);
+  }
+
+  /** list a retrySegment using raw JSON payload (executes immediately) - returns raw Response. */
+  Response listRaw(String jsonPayload) throws ChargebeeException {
+
+    throw new UnsupportedOperationException("JSON payload not supported for GET operations");
+  }
+
+  public RetrySegmentListResponse list(RetrySegmentListParams params) throws ChargebeeException {
+    Response response = listRaw(params);
+
+    return RetrySegmentListResponse.fromJson(response.getBodyAsString(), this, params, response);
+  }
+
+  /** Async variant of list for retrySegment with params. */
+  public CompletableFuture<RetrySegmentListResponse> listAsync(RetrySegmentListParams params) {
+
+    return getAsync(
+            "retrySegment",
+            "list",
+            "/retry_segments",
+            params != null ? params.toQueryParams() : null)
+        .thenApply(
+            response ->
+                RetrySegmentListResponse.fromJson(
+                    response.getBodyAsString(), this, params, response));
+  }
+
+  public RetrySegmentListResponse list() throws ChargebeeException {
+    Response response = listRaw();
+
+    return RetrySegmentListResponse.fromJson(response.getBodyAsString(), this, null, response);
+  }
+
+  /** Async variant of list for retrySegment without params. */
+  public CompletableFuture<RetrySegmentListResponse> listAsync() {
+
+    return getAsync("retrySegment", "list", "/retry_segments", null)
+        .thenApply(
+            response ->
+                RetrySegmentListResponse.fromJson(
+                    response.getBodyAsString(), this, null, response));
+  }
+
   /** retrieve a retrySegment (executes immediately) - returns raw Response. */
   Response retrieveRaw(String retrySegmentId) throws ChargebeeException {
     String path =
@@ -59,36 +116,6 @@ public final class RetrySegmentService extends BaseService<RetrySegmentService> 
             "/retry_segments/{retry-segment-id}", "retry-segment-id", retrySegmentId);
 
     return get("retrySegment", "retrieve", path, null);
-  }
-
-  /**
-   * retrieve a retrySegment using immutable params (executes immediately) - returns raw Response.
-   */
-  Response retrieveRaw(String retrySegmentId, RetrySegmentRetrieveParams params)
-      throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/retry_segments/{retry-segment-id}", "retry-segment-id", retrySegmentId);
-    return get("retrySegment", "retrieve", path, params != null ? params.toQueryParams() : null);
-  }
-
-  public RetrySegmentRetrieveResponse retrieve(
-      String retrySegmentId, RetrySegmentRetrieveParams params) throws ChargebeeException {
-    Response response = retrieveRaw(retrySegmentId, params);
-    return RetrySegmentRetrieveResponse.fromJson(response.getBodyAsString(), response);
-  }
-
-  /** Async variant of retrieve for retrySegment with params. */
-  public CompletableFuture<RetrySegmentRetrieveResponse> retrieveAsync(
-      String retrySegmentId, RetrySegmentRetrieveParams params) {
-    String path =
-        buildPathWithParams(
-            "/retry_segments/{retry-segment-id}", "retry-segment-id", retrySegmentId);
-    return getAsync(
-            "retrySegment", "retrieve", path, params != null ? params.toQueryParams() : null)
-        .thenApply(
-            response ->
-                RetrySegmentRetrieveResponse.fromJson(response.getBodyAsString(), response));
   }
 
   public RetrySegmentRetrieveResponse retrieve(String retrySegmentId) throws ChargebeeException {

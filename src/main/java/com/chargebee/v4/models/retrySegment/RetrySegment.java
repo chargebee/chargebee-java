@@ -8,19 +8,16 @@
 package com.chargebee.v4.models.retrySegment;
 
 import com.chargebee.v4.internal.JsonUtil;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import java.util.List;
 
 public class RetrySegment {
 
   private String id;
   private String name;
-  private String invoiceId;
+  private RetryType retryType;
   private Boolean enabled;
   private Integer priority;
-  private ConditionLogic conditionLogic;
-  private List<Object> criteria;
+  private java.util.Map<String, Object> criteria;
   private java.util.Map<String, Object> retrySettings;
 
   public String getId() {
@@ -31,8 +28,8 @@ public class RetrySegment {
     return name;
   }
 
-  public String getInvoiceId() {
-    return invoiceId;
+  public RetryType getRetryType() {
+    return retryType;
   }
 
   public Boolean getEnabled() {
@@ -43,11 +40,7 @@ public class RetrySegment {
     return priority;
   }
 
-  public ConditionLogic getConditionLogic() {
-    return conditionLogic;
-  }
-
-  public List<Object> getCriteria() {
+  public java.util.Map<String, Object> getCriteria() {
     return criteria;
   }
 
@@ -55,16 +48,20 @@ public class RetrySegment {
     return retrySettings;
   }
 
-  public enum ConditionLogic {
-    AND("and"),
+  public enum RetryType {
+    AUTO_COLLECT("auto_collect"),
 
-    OR("or"),
+    OFFLINE("offline"),
 
-    /** An enum member indicating that ConditionLogic was instantiated with an unknown value. */
+    DIRECT_DEBIT("direct_debit"),
+
+    REAL_TIME_PAYMENTS("real_time_payments"),
+
+    /** An enum member indicating that RetryType was instantiated with an unknown value. */
     _UNKNOWN(null);
     private final String value;
 
-    ConditionLogic(String value) {
+    RetryType(String value) {
       this.value = value;
     }
 
@@ -72,9 +69,9 @@ public class RetrySegment {
       return value;
     }
 
-    public static ConditionLogic fromString(String value) {
+    public static RetryType fromString(String value) {
       if (value == null) return _UNKNOWN;
-      for (ConditionLogic enumValue : ConditionLogic.values()) {
+      for (RetryType enumValue : RetryType.values()) {
         if (enumValue.value != null && enumValue.value.equals(value)) {
           return enumValue;
         }
@@ -98,18 +95,17 @@ public class RetrySegment {
 
     obj.name = JsonUtil.getString(jsonObj, "name");
 
-    obj.invoiceId = JsonUtil.getString(jsonObj, "invoice_id");
+    obj.retryType = RetryType.fromString(JsonUtil.getString(jsonObj, "retry_type"));
 
     obj.enabled = JsonUtil.getBoolean(jsonObj, "enabled");
 
     obj.priority = JsonUtil.getInteger(jsonObj, "priority");
 
-    obj.conditionLogic = ConditionLogic.fromString(JsonUtil.getString(jsonObj, "condition_logic"));
-
-    JsonArray __criteriaArr = JsonUtil.getJsonArray(jsonObj, "criteria");
-    if (__criteriaArr != null) {
-      obj.criteria = JsonUtil.mapArrayToObjects(__criteriaArr);
-    }
+    JsonObject __criteriaObj = JsonUtil.getJsonObject(jsonObj, "criteria");
+    obj.criteria =
+        __criteriaObj != null
+            ? JsonUtil.parseJsonObjectToMap(__criteriaObj)
+            : new java.util.HashMap<>();
 
     JsonObject __retrySettingsObj = JsonUtil.getJsonObject(jsonObj, "retry_settings");
     obj.retrySettings =
@@ -127,14 +123,12 @@ public class RetrySegment {
         + id
         + ", name="
         + name
-        + ", invoiceId="
-        + invoiceId
+        + ", retryType="
+        + retryType
         + ", enabled="
         + enabled
         + ", priority="
         + priority
-        + ", conditionLogic="
-        + conditionLogic
         + ", criteria="
         + criteria
         + ", retrySettings="
@@ -150,10 +144,9 @@ public class RetrySegment {
     RetrySegment that = (RetrySegment) o;
     return java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(name, that.name)
-        && java.util.Objects.equals(invoiceId, that.invoiceId)
+        && java.util.Objects.equals(retryType, that.retryType)
         && java.util.Objects.equals(enabled, that.enabled)
         && java.util.Objects.equals(priority, that.priority)
-        && java.util.Objects.equals(conditionLogic, that.conditionLogic)
         && java.util.Objects.equals(criteria, that.criteria)
         && java.util.Objects.equals(retrySettings, that.retrySettings);
   }
@@ -161,7 +154,6 @@ public class RetrySegment {
   @Override
   public int hashCode() {
 
-    return java.util.Objects.hash(
-        id, name, invoiceId, enabled, priority, conditionLogic, criteria, retrySettings);
+    return java.util.Objects.hash(id, name, retryType, enabled, priority, criteria, retrySettings);
   }
 }

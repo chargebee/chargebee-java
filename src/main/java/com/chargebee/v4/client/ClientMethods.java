@@ -14,6 +14,8 @@ import com.chargebee.v4.services.PromotionalGrantService;
 
 import com.chargebee.v4.services.Pc2MigrationService;
 
+import com.chargebee.v4.services.SubscriptionCreditRateService;
+
 import com.chargebee.v4.services.LedgerAccountBalanceService;
 
 import com.chargebee.v4.services.QuoteService;
@@ -29,6 +31,8 @@ import com.chargebee.v4.services.OrderService;
 import com.chargebee.v4.services.ItemService;
 
 import com.chargebee.v4.services.CollectionsPaymentPromiseService;
+
+import com.chargebee.v4.services.PreferenceService;
 
 import com.chargebee.v4.services.RampService;
 
@@ -76,6 +80,8 @@ import com.chargebee.v4.services.ResourceMigrationService;
 
 import com.chargebee.v4.services.ProductService;
 
+import com.chargebee.v4.services.PreferenceDefinitionService;
+
 import com.chargebee.v4.services.CouponCodeService;
 
 import com.chargebee.v4.services.AddressService;
@@ -113,6 +119,8 @@ import com.chargebee.v4.services.QuoteEntitlementService;
 import com.chargebee.v4.services.TimeMachineService;
 
 import com.chargebee.v4.services.InAppSubscriptionService;
+
+import com.chargebee.v4.services.CreditRateService;
 
 import com.chargebee.v4.services.CreditNoteService;
 
@@ -200,6 +208,8 @@ import com.chargebee.v4.services.PurchaseService;
 
 import com.chargebee.v4.services.ItemFamilyService;
 
+import com.chargebee.v4.services.InvoiceRetryContextService;
+
 import com.chargebee.v4.services.SubscriptionEntitlementService;
 
 import com.chargebee.v4.services.EntitlementOverrideService;
@@ -268,6 +278,13 @@ public interface ClientMethods {
   Pc2MigrationService pc2Migrations();
 
   /**
+   * Access subscription_credit_rate-related operations.
+   *
+   * @return SubscriptionCreditRateService instance for fluent API access
+   */
+  SubscriptionCreditRateService subscriptionCreditRates();
+
+  /**
    * Access ledger_account_balance-related operations.
    *
    * @return LedgerAccountBalanceService instance for fluent API access
@@ -322,6 +339,13 @@ public interface ClientMethods {
    * @return CollectionsPaymentPromiseService instance for fluent API access
    */
   CollectionsPaymentPromiseService collectionsPaymentPromises();
+
+  /**
+   * Access preference-related operations.
+   *
+   * @return PreferenceService instance for fluent API access
+   */
+  PreferenceService preferences();
 
   /**
    * Access ramp-related operations.
@@ -485,6 +509,13 @@ public interface ClientMethods {
   ProductService products();
 
   /**
+   * Access preference_definition-related operations.
+   *
+   * @return PreferenceDefinitionService instance for fluent API access
+   */
+  PreferenceDefinitionService preferenceDefinitions();
+
+  /**
    * Access coupon_code-related operations.
    *
    * @return CouponCodeService instance for fluent API access
@@ -616,6 +647,13 @@ public interface ClientMethods {
    * @return InAppSubscriptionService instance for fluent API access
    */
   InAppSubscriptionService inAppSubscriptions();
+
+  /**
+   * Access credit_rate-related operations.
+   *
+   * @return CreditRateService instance for fluent API access
+   */
+  CreditRateService creditRates();
 
   /**
    * Access credit_note-related operations.
@@ -917,6 +955,13 @@ public interface ClientMethods {
    * @return ItemFamilyService instance for fluent API access
    */
   ItemFamilyService itemFamilies();
+
+  /**
+   * Access invoice_retry_context-related operations.
+   *
+   * @return InvoiceRetryContextService instance for fluent API access
+   */
+  InvoiceRetryContextService invoiceRetryContexts();
 
   /**
    * Access subscription_entitlement-related operations.

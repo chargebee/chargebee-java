@@ -33,7 +33,11 @@ import com.chargebee.v4.models.export.params.ExportItemsParams;
 
 import com.chargebee.v4.models.export.params.ExportDeferredRevenueParams;
 
+import com.chargebee.v4.models.export.params.ExportEntitlementsParams;
+
 import com.chargebee.v4.models.export.params.ExportRevenueRecognitionParams;
+
+import com.chargebee.v4.models.export.params.ExportFeaturesParams;
 
 import com.chargebee.v4.models.export.params.ExportCreditNotesParams;
 
@@ -71,7 +75,11 @@ import com.chargebee.v4.models.export.responses.ExportItemsResponse;
 
 import com.chargebee.v4.models.export.responses.ExportDeferredRevenueResponse;
 
+import com.chargebee.v4.models.export.responses.ExportEntitlementsResponse;
+
 import com.chargebee.v4.models.export.responses.ExportRevenueRecognitionResponse;
+
+import com.chargebee.v4.models.export.responses.ExportFeaturesResponse;
 
 import com.chargebee.v4.models.export.responses.ExportCreditNotesResponse;
 
@@ -489,6 +497,42 @@ public final class ExportService extends BaseService<ExportService> {
                 ExportDeferredRevenueResponse.fromJson(response.getBodyAsString(), response));
   }
 
+  /** entitlements a export using immutable params (executes immediately) - returns raw Response. */
+  Response entitlementsRaw(ExportEntitlementsParams params) throws ChargebeeException {
+
+    return post(
+        "export",
+        "entitlements",
+        "/exports/entitlements",
+        params != null ? params.toFormData() : null);
+  }
+
+  /** entitlements a export using raw JSON payload (executes immediately) - returns raw Response. */
+  Response entitlementsRaw(String jsonPayload) throws ChargebeeException {
+
+    return postJson("export", "entitlements", "/exports/entitlements", jsonPayload);
+  }
+
+  public ExportEntitlementsResponse entitlements(ExportEntitlementsParams params)
+      throws ChargebeeException {
+    Response response = entitlementsRaw(params);
+
+    return ExportEntitlementsResponse.fromJson(response.getBodyAsString(), response);
+  }
+
+  /** Async variant of entitlements for export with params. */
+  public CompletableFuture<ExportEntitlementsResponse> entitlementsAsync(
+      ExportEntitlementsParams params) {
+
+    return postAsync(
+            "export",
+            "entitlements",
+            "/exports/entitlements",
+            params != null ? params.toFormData() : null)
+        .thenApply(
+            response -> ExportEntitlementsResponse.fromJson(response.getBodyAsString(), response));
+  }
+
   /**
    * revenueRecognition a export using immutable params (executes immediately) - returns raw
    * Response.
@@ -530,6 +574,34 @@ public final class ExportService extends BaseService<ExportService> {
         .thenApply(
             response ->
                 ExportRevenueRecognitionResponse.fromJson(response.getBodyAsString(), response));
+  }
+
+  /** features a export using immutable params (executes immediately) - returns raw Response. */
+  Response featuresRaw(ExportFeaturesParams params) throws ChargebeeException {
+
+    return post(
+        "export", "features", "/exports/features", params != null ? params.toFormData() : null);
+  }
+
+  /** features a export using raw JSON payload (executes immediately) - returns raw Response. */
+  Response featuresRaw(String jsonPayload) throws ChargebeeException {
+
+    return postJson("export", "features", "/exports/features", jsonPayload);
+  }
+
+  public ExportFeaturesResponse features(ExportFeaturesParams params) throws ChargebeeException {
+    Response response = featuresRaw(params);
+
+    return ExportFeaturesResponse.fromJson(response.getBodyAsString(), response);
+  }
+
+  /** Async variant of features for export with params. */
+  public CompletableFuture<ExportFeaturesResponse> featuresAsync(ExportFeaturesParams params) {
+
+    return postAsync(
+            "export", "features", "/exports/features", params != null ? params.toFormData() : null)
+        .thenApply(
+            response -> ExportFeaturesResponse.fromJson(response.getBodyAsString(), response));
   }
 
   /** creditNotes a export using immutable params (executes immediately) - returns raw Response. */

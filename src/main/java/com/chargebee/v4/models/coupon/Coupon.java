@@ -43,6 +43,7 @@ public class Coupon {
   private Boolean deleted;
   private List<ItemConstraints> itemConstraints;
   private List<ItemConstraintCriteria> itemConstraintCriteria;
+  private AccountingDetail accountingDetail;
   private List<CouponConstraints> couponConstraints;
   private List<String> planIds;
   private AddonConstraint addonConstraint;
@@ -164,6 +165,10 @@ public class Coupon {
 
   public List<ItemConstraintCriteria> getItemConstraintCriteria() {
     return itemConstraintCriteria;
+  }
+
+  public AccountingDetail getAccountingDetail() {
+    return accountingDetail;
   }
 
   public List<CouponConstraints> getCouponConstraints() {
@@ -533,6 +538,8 @@ public class Coupon {
 
     knownFields.add("item_constraint_criteria");
 
+    knownFields.add("accounting_detail");
+
     knownFields.add("coupon_constraints");
 
     knownFields.add("plan_ids");
@@ -610,6 +617,11 @@ public class Coupon {
         JsonUtil.mapArray(
             JsonUtil.getJsonArray(jsonObj, "item_constraint_criteria"),
             ItemConstraintCriteria::fromJson);
+
+    JsonObject __accountingDetailObj = JsonUtil.getJsonObject(jsonObj, "accounting_detail");
+    if (__accountingDetailObj != null) {
+      obj.accountingDetail = AccountingDetail.fromJson(__accountingDetailObj);
+    }
 
     obj.couponConstraints =
         JsonUtil.mapArray(
@@ -696,6 +708,8 @@ public class Coupon {
         + itemConstraints
         + ", itemConstraintCriteria="
         + itemConstraintCriteria
+        + ", accountingDetail="
+        + accountingDetail
         + ", couponConstraints="
         + couponConstraints
         + ", planIds="
@@ -747,6 +761,7 @@ public class Coupon {
         && java.util.Objects.equals(deleted, that.deleted)
         && java.util.Objects.equals(itemConstraints, that.itemConstraints)
         && java.util.Objects.equals(itemConstraintCriteria, that.itemConstraintCriteria)
+        && java.util.Objects.equals(accountingDetail, that.accountingDetail)
         && java.util.Objects.equals(couponConstraints, that.couponConstraints)
         && java.util.Objects.equals(planIds, that.planIds)
         && java.util.Objects.equals(addonConstraint, that.addonConstraint)
@@ -788,6 +803,7 @@ public class Coupon {
         deleted,
         itemConstraints,
         itemConstraintCriteria,
+        accountingDetail,
         couponConstraints,
         planIds,
         addonConstraint,
@@ -1044,6 +1060,110 @@ public class Coupon {
     public int hashCode() {
 
       return java.util.Objects.hash(itemType, currencies, itemFamilyIds, itemPricePeriods);
+    }
+  }
+
+  public static class AccountingDetail {
+
+    private String sku;
+    private String accountingCode;
+    private String accountingCategory1;
+    private String accountingCategory2;
+    private String accountingCategory3;
+    private String accountingCategory4;
+
+    public String getSku() {
+      return sku;
+    }
+
+    public String getAccountingCode() {
+      return accountingCode;
+    }
+
+    public String getAccountingCategory1() {
+      return accountingCategory1;
+    }
+
+    public String getAccountingCategory2() {
+      return accountingCategory2;
+    }
+
+    public String getAccountingCategory3() {
+      return accountingCategory3;
+    }
+
+    public String getAccountingCategory4() {
+      return accountingCategory4;
+    }
+
+    public static AccountingDetail fromJson(String json) {
+      return fromJson(JsonUtil.parse(json));
+    }
+
+    public static AccountingDetail fromJson(java.util.Map<String, Object> map) {
+      return fromJson(JsonUtil.toJson(map));
+    }
+
+    public static AccountingDetail fromJson(JsonObject jsonObj) {
+      AccountingDetail obj = new AccountingDetail();
+
+      obj.sku = JsonUtil.getString(jsonObj, "sku");
+
+      obj.accountingCode = JsonUtil.getString(jsonObj, "accounting_code");
+
+      obj.accountingCategory1 = JsonUtil.getString(jsonObj, "accounting_category1");
+
+      obj.accountingCategory2 = JsonUtil.getString(jsonObj, "accounting_category2");
+
+      obj.accountingCategory3 = JsonUtil.getString(jsonObj, "accounting_category3");
+
+      obj.accountingCategory4 = JsonUtil.getString(jsonObj, "accounting_category4");
+
+      return obj;
+    }
+
+    @Override
+    public String toString() {
+      return "AccountingDetail{"
+          + "sku="
+          + sku
+          + ", accountingCode="
+          + accountingCode
+          + ", accountingCategory1="
+          + accountingCategory1
+          + ", accountingCategory2="
+          + accountingCategory2
+          + ", accountingCategory3="
+          + accountingCategory3
+          + ", accountingCategory4="
+          + accountingCategory4
+          + "}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+
+      AccountingDetail that = (AccountingDetail) o;
+      return java.util.Objects.equals(sku, that.sku)
+          && java.util.Objects.equals(accountingCode, that.accountingCode)
+          && java.util.Objects.equals(accountingCategory1, that.accountingCategory1)
+          && java.util.Objects.equals(accountingCategory2, that.accountingCategory2)
+          && java.util.Objects.equals(accountingCategory3, that.accountingCategory3)
+          && java.util.Objects.equals(accountingCategory4, that.accountingCategory4);
+    }
+
+    @Override
+    public int hashCode() {
+
+      return java.util.Objects.hash(
+          sku,
+          accountingCode,
+          accountingCategory1,
+          accountingCategory2,
+          accountingCategory3,
+          accountingCategory4);
     }
   }
 

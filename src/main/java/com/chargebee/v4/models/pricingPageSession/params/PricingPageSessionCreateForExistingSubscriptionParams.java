@@ -20,6 +20,8 @@ public final class PricingPageSessionCreateForExistingSubscriptionParams {
 
   private final java.util.Map<String, Object> custom;
 
+  private final String locale;
+
   private final PricingPageParams pricingPage;
 
   private final SubscriptionParams subscription;
@@ -34,6 +36,8 @@ public final class PricingPageSessionCreateForExistingSubscriptionParams {
     this.redirectUrl = builder.redirectUrl;
 
     this.custom = builder.custom;
+
+    this.locale = builder.locale;
 
     this.pricingPage = builder.pricingPage;
 
@@ -50,6 +54,10 @@ public final class PricingPageSessionCreateForExistingSubscriptionParams {
 
   public java.util.Map<String, Object> getCustom() {
     return custom;
+  }
+
+  public String getLocale() {
+    return locale;
   }
 
   public PricingPageParams getPricingPage() {
@@ -80,6 +88,11 @@ public final class PricingPageSessionCreateForExistingSubscriptionParams {
     if (this.custom != null) {
 
       formData.put("custom", JsonUtil.toJson(this.custom));
+    }
+
+    if (this.locale != null) {
+
+      formData.put("locale", this.locale);
     }
 
     if (this.pricingPage != null) {
@@ -142,6 +155,8 @@ public final class PricingPageSessionCreateForExistingSubscriptionParams {
 
     private java.util.Map<String, Object> custom;
 
+    private String locale;
+
     private PricingPageParams pricingPage;
 
     private SubscriptionParams subscription;
@@ -160,6 +175,11 @@ public final class PricingPageSessionCreateForExistingSubscriptionParams {
     public PricingPageSessionCreateForExistingSubscriptionBuilder custom(
         java.util.Map<String, Object> value) {
       this.custom = value;
+      return this;
+    }
+
+    public PricingPageSessionCreateForExistingSubscriptionBuilder locale(String value) {
+      this.locale = value;
       return this;
     }
 

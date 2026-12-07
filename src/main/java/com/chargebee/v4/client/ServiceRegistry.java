@@ -14,6 +14,8 @@ import com.chargebee.v4.services.PromotionalGrantService;
 
 import com.chargebee.v4.services.Pc2MigrationService;
 
+import com.chargebee.v4.services.SubscriptionCreditRateService;
+
 import com.chargebee.v4.services.LedgerAccountBalanceService;
 
 import com.chargebee.v4.services.QuoteService;
@@ -29,6 +31,8 @@ import com.chargebee.v4.services.OrderService;
 import com.chargebee.v4.services.ItemService;
 
 import com.chargebee.v4.services.CollectionsPaymentPromiseService;
+
+import com.chargebee.v4.services.PreferenceService;
 
 import com.chargebee.v4.services.RampService;
 
@@ -76,6 +80,8 @@ import com.chargebee.v4.services.ResourceMigrationService;
 
 import com.chargebee.v4.services.ProductService;
 
+import com.chargebee.v4.services.PreferenceDefinitionService;
+
 import com.chargebee.v4.services.CouponCodeService;
 
 import com.chargebee.v4.services.AddressService;
@@ -113,6 +119,8 @@ import com.chargebee.v4.services.QuoteEntitlementService;
 import com.chargebee.v4.services.TimeMachineService;
 
 import com.chargebee.v4.services.InAppSubscriptionService;
+
+import com.chargebee.v4.services.CreditRateService;
 
 import com.chargebee.v4.services.CreditNoteService;
 
@@ -200,6 +208,8 @@ import com.chargebee.v4.services.PurchaseService;
 
 import com.chargebee.v4.services.ItemFamilyService;
 
+import com.chargebee.v4.services.InvoiceRetryContextService;
+
 import com.chargebee.v4.services.SubscriptionEntitlementService;
 
 import com.chargebee.v4.services.EntitlementOverrideService;
@@ -233,6 +243,8 @@ final class ServiceRegistry {
 
   private volatile Pc2MigrationService pc2MigrationService;
 
+  private volatile SubscriptionCreditRateService subscriptionCreditRateService;
+
   private volatile LedgerAccountBalanceService ledgerAccountBalanceService;
 
   private volatile QuoteService quoteService;
@@ -248,6 +260,8 @@ final class ServiceRegistry {
   private volatile ItemService itemService;
 
   private volatile CollectionsPaymentPromiseService collectionsPaymentPromiseService;
+
+  private volatile PreferenceService preferenceService;
 
   private volatile RampService rampService;
 
@@ -295,6 +309,8 @@ final class ServiceRegistry {
 
   private volatile ProductService productService;
 
+  private volatile PreferenceDefinitionService preferenceDefinitionService;
+
   private volatile CouponCodeService couponCodeService;
 
   private volatile AddressService addressService;
@@ -332,6 +348,8 @@ final class ServiceRegistry {
   private volatile TimeMachineService timeMachineService;
 
   private volatile InAppSubscriptionService inAppSubscriptionService;
+
+  private volatile CreditRateService creditRateService;
 
   private volatile CreditNoteService creditNoteService;
 
@@ -418,6 +436,8 @@ final class ServiceRegistry {
   private volatile PurchaseService purchaseService;
 
   private volatile ItemFamilyService itemFamilyService;
+
+  private volatile InvoiceRetryContextService invoiceRetryContextService;
 
   private volatile SubscriptionEntitlementService subscriptionEntitlementService;
 
@@ -541,6 +561,21 @@ final class ServiceRegistry {
   }
 
   /**
+   * Get or create the SubscriptionCreditRateService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  SubscriptionCreditRateService subscriptionCreditRates() {
+    if (subscriptionCreditRateService == null) {
+      synchronized (this) {
+        if (subscriptionCreditRateService == null) {
+          subscriptionCreditRateService = new SubscriptionCreditRateService(client);
+        }
+      }
+    }
+    return subscriptionCreditRateService;
+  }
+
+  /**
    * Get or create the LedgerAccountBalanceService instance. Thread-safe lazy initialization using
    * double-checked locking.
    */
@@ -658,6 +693,21 @@ final class ServiceRegistry {
       }
     }
     return collectionsPaymentPromiseService;
+  }
+
+  /**
+   * Get or create the PreferenceService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  PreferenceService preferences() {
+    if (preferenceService == null) {
+      synchronized (this) {
+        if (preferenceService == null) {
+          preferenceService = new PreferenceService(client);
+        }
+      }
+    }
+    return preferenceService;
   }
 
   /**
@@ -1006,6 +1056,21 @@ final class ServiceRegistry {
   }
 
   /**
+   * Get or create the PreferenceDefinitionService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  PreferenceDefinitionService preferenceDefinitions() {
+    if (preferenceDefinitionService == null) {
+      synchronized (this) {
+        if (preferenceDefinitionService == null) {
+          preferenceDefinitionService = new PreferenceDefinitionService(client);
+        }
+      }
+    }
+    return preferenceDefinitionService;
+  }
+
+  /**
    * Get or create the CouponCodeService instance. Thread-safe lazy initialization using
    * double-checked locking.
    */
@@ -1288,6 +1353,21 @@ final class ServiceRegistry {
       }
     }
     return inAppSubscriptionService;
+  }
+
+  /**
+   * Get or create the CreditRateService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  CreditRateService creditRates() {
+    if (creditRateService == null) {
+      synchronized (this) {
+        if (creditRateService == null) {
+          creditRateService = new CreditRateService(client);
+        }
+      }
+    }
+    return creditRateService;
   }
 
   /**
@@ -1933,6 +2013,21 @@ final class ServiceRegistry {
       }
     }
     return itemFamilyService;
+  }
+
+  /**
+   * Get or create the InvoiceRetryContextService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  InvoiceRetryContextService invoiceRetryContexts() {
+    if (invoiceRetryContextService == null) {
+      synchronized (this) {
+        if (invoiceRetryContextService == null) {
+          invoiceRetryContextService = new InvoiceRetryContextService(client);
+        }
+      }
+    }
+    return invoiceRetryContextService;
   }
 
   /**

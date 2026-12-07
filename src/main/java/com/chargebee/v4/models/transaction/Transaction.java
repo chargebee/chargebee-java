@@ -1919,10 +1919,15 @@ public class Transaction {
   public static class NetworkTransactionDetails {
 
     private String networkTransactionId;
+    private String mastercardTransactionLinkId;
     private String originalNetworkTransactionId;
 
     public String getNetworkTransactionId() {
       return networkTransactionId;
+    }
+
+    public String getMastercardTransactionLinkId() {
+      return mastercardTransactionLinkId;
     }
 
     public String getOriginalNetworkTransactionId() {
@@ -1942,6 +1947,9 @@ public class Transaction {
 
       obj.networkTransactionId = JsonUtil.getString(jsonObj, "network_transaction_id");
 
+      obj.mastercardTransactionLinkId =
+          JsonUtil.getString(jsonObj, "mastercard_transaction_link_id");
+
       obj.originalNetworkTransactionId =
           JsonUtil.getString(jsonObj, "original_network_transaction_id");
 
@@ -1953,6 +1961,8 @@ public class Transaction {
       return "NetworkTransactionDetails{"
           + "networkTransactionId="
           + networkTransactionId
+          + ", mastercardTransactionLinkId="
+          + mastercardTransactionLinkId
           + ", originalNetworkTransactionId="
           + originalNetworkTransactionId
           + "}";
@@ -1965,6 +1975,7 @@ public class Transaction {
 
       NetworkTransactionDetails that = (NetworkTransactionDetails) o;
       return java.util.Objects.equals(networkTransactionId, that.networkTransactionId)
+          && java.util.Objects.equals(mastercardTransactionLinkId, that.mastercardTransactionLinkId)
           && java.util.Objects.equals(
               originalNetworkTransactionId, that.originalNetworkTransactionId);
     }
@@ -1972,7 +1983,8 @@ public class Transaction {
     @Override
     public int hashCode() {
 
-      return java.util.Objects.hash(networkTransactionId, originalNetworkTransactionId);
+      return java.util.Objects.hash(
+          networkTransactionId, mastercardTransactionLinkId, originalNetworkTransactionId);
     }
   }
 }

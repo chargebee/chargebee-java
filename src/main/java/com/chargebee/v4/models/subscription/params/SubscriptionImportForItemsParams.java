@@ -1986,6 +1986,8 @@ public final class SubscriptionImportForItemsParams {
 
     private final Integer quantity;
 
+    private final String description;
+
     private DiscountsParams(DiscountsBuilder builder) {
 
       this.applyOn = builder.applyOn;
@@ -2005,6 +2007,8 @@ public final class SubscriptionImportForItemsParams {
       this.itemPriceId = builder.itemPriceId;
 
       this.quantity = builder.quantity;
+
+      this.description = builder.description;
     }
 
     public ApplyOn getApplyOn() {
@@ -2041,6 +2045,10 @@ public final class SubscriptionImportForItemsParams {
 
     public Integer getQuantity() {
       return quantity;
+    }
+
+    public String getDescription() {
+      return description;
     }
 
     /** Get the form data for this request. */
@@ -2092,6 +2100,11 @@ public final class SubscriptionImportForItemsParams {
         formData.put("quantity", this.quantity);
       }
 
+      if (this.description != null) {
+
+        formData.put("description", this.description);
+      }
+
       return formData;
     }
 
@@ -2120,6 +2133,8 @@ public final class SubscriptionImportForItemsParams {
       private String itemPriceId;
 
       private Integer quantity;
+
+      private String description;
 
       private DiscountsBuilder() {}
 
@@ -2165,6 +2180,11 @@ public final class SubscriptionImportForItemsParams {
 
       public DiscountsBuilder quantity(Integer value) {
         this.quantity = value;
+        return this;
+      }
+
+      public DiscountsBuilder description(String value) {
+        this.description = value;
         return this;
       }
 

@@ -216,6 +216,10 @@ public final class UnbilledChargeCreateParams {
 
     private final Timestamp dateTo;
 
+    private final String description;
+
+    private final String entityDescription;
+
     private ItemPricesParams(ItemPricesBuilder builder) {
 
       this.itemPriceId = builder.itemPriceId;
@@ -231,6 +235,10 @@ public final class UnbilledChargeCreateParams {
       this.dateFrom = builder.dateFrom;
 
       this.dateTo = builder.dateTo;
+
+      this.description = builder.description;
+
+      this.entityDescription = builder.entityDescription;
     }
 
     public String getItemPriceId() {
@@ -259,6 +267,14 @@ public final class UnbilledChargeCreateParams {
 
     public Timestamp getDateTo() {
       return dateTo;
+    }
+
+    public String getDescription() {
+      return description;
+    }
+
+    public String getEntityDescription() {
+      return entityDescription;
     }
 
     /** Get the form data for this request. */
@@ -300,6 +316,16 @@ public final class UnbilledChargeCreateParams {
         formData.put("date_to", this.dateTo);
       }
 
+      if (this.description != null) {
+
+        formData.put("description", this.description);
+      }
+
+      if (this.entityDescription != null) {
+
+        formData.put("entity_description", this.entityDescription);
+      }
+
       return formData;
     }
 
@@ -324,6 +350,10 @@ public final class UnbilledChargeCreateParams {
       private Timestamp dateFrom;
 
       private Timestamp dateTo;
+
+      private String description;
+
+      private String entityDescription;
 
       private ItemPricesBuilder() {}
 
@@ -359,6 +389,16 @@ public final class UnbilledChargeCreateParams {
 
       public ItemPricesBuilder dateTo(Timestamp value) {
         this.dateTo = value;
+        return this;
+      }
+
+      public ItemPricesBuilder description(String value) {
+        this.description = value;
+        return this;
+      }
+
+      public ItemPricesBuilder entityDescription(String value) {
+        this.entityDescription = value;
         return this;
       }
 
@@ -608,6 +648,8 @@ public final class UnbilledChargeCreateParams {
 
   public static final class ChargesParams {
 
+    private final String entityDescription;
+
     private final Long amount;
 
     private final String amountInDecimal;
@@ -636,6 +678,8 @@ public final class UnbilledChargeCreateParams {
 
     private ChargesParams(ChargesBuilder builder) {
 
+      this.entityDescription = builder.entityDescription;
+
       this.amount = builder.amount;
 
       this.amountInDecimal = builder.amountInDecimal;
@@ -661,6 +705,10 @@ public final class UnbilledChargeCreateParams {
       this.dateFrom = builder.dateFrom;
 
       this.dateTo = builder.dateTo;
+    }
+
+    public String getEntityDescription() {
+      return entityDescription;
     }
 
     public Long getAmount() {
@@ -718,6 +766,11 @@ public final class UnbilledChargeCreateParams {
     /** Get the form data for this request. */
     public Map<String, Object> toFormData() {
       Map<String, Object> formData = new LinkedHashMap<>();
+
+      if (this.entityDescription != null) {
+
+        formData.put("entity_description", this.entityDescription);
+      }
 
       if (this.amount != null) {
 
@@ -795,6 +848,8 @@ public final class UnbilledChargeCreateParams {
 
     public static final class ChargesBuilder {
 
+      private String entityDescription;
+
       private Long amount;
 
       private String amountInDecimal;
@@ -822,6 +877,11 @@ public final class UnbilledChargeCreateParams {
       private Timestamp dateTo;
 
       private ChargesBuilder() {}
+
+      public ChargesBuilder entityDescription(String value) {
+        this.entityDescription = value;
+        return this;
+      }
 
       public ChargesBuilder amount(Long value) {
         this.amount = value;

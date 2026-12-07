@@ -57,6 +57,8 @@ public final class CouponCreateForItemsParams {
 
   private final Status status;
 
+  private final AccountingDetailParams accountingDetail;
+
   private final List<ItemConstraintsParams> itemConstraints;
 
   private final List<ItemConstraintCriteriaParams> itemConstraintCriteria;
@@ -106,6 +108,8 @@ public final class CouponCreateForItemsParams {
     this.periodUnit = builder.periodUnit;
 
     this.status = builder.status;
+
+    this.accountingDetail = builder.accountingDetail;
 
     this.itemConstraints = builder.itemConstraints;
 
@@ -197,6 +201,10 @@ public final class CouponCreateForItemsParams {
 
   public Status getStatus() {
     return status;
+  }
+
+  public AccountingDetailParams getAccountingDetail() {
+    return accountingDetail;
   }
 
   public List<ItemConstraintsParams> getItemConstraints() {
@@ -319,6 +327,16 @@ public final class CouponCreateForItemsParams {
       formData.put("status", this.status);
     }
 
+    if (this.accountingDetail != null) {
+
+      // Single object
+      Map<String, Object> nestedData = this.accountingDetail.toFormData();
+      for (Map.Entry<String, Object> entry : nestedData.entrySet()) {
+        String nestedKey = "accounting_detail[" + entry.getKey() + "]";
+        formData.put(nestedKey, entry.getValue());
+      }
+    }
+
     if (this.itemConstraints != null) {
 
       // List of objects
@@ -416,6 +434,8 @@ public final class CouponCreateForItemsParams {
     private PeriodUnit periodUnit;
 
     private Status status;
+
+    private AccountingDetailParams accountingDetail;
 
     private List<ItemConstraintsParams> itemConstraints;
 
@@ -524,6 +544,11 @@ public final class CouponCreateForItemsParams {
 
     public CouponCreateForItemsBuilder status(Status value) {
       this.status = value;
+      return this;
+    }
+
+    public CouponCreateForItemsBuilder accountingDetail(AccountingDetailParams value) {
+      this.accountingDetail = value;
       return this;
     }
 
@@ -733,6 +758,154 @@ public final class CouponCreateForItemsParams {
         }
       }
       return _UNKNOWN;
+    }
+  }
+
+  public static final class AccountingDetailParams {
+
+    private final String sku;
+
+    private final String accountingCode;
+
+    private final String accountingCategory1;
+
+    private final String accountingCategory2;
+
+    private final String accountingCategory3;
+
+    private final String accountingCategory4;
+
+    private AccountingDetailParams(AccountingDetailBuilder builder) {
+
+      this.sku = builder.sku;
+
+      this.accountingCode = builder.accountingCode;
+
+      this.accountingCategory1 = builder.accountingCategory1;
+
+      this.accountingCategory2 = builder.accountingCategory2;
+
+      this.accountingCategory3 = builder.accountingCategory3;
+
+      this.accountingCategory4 = builder.accountingCategory4;
+    }
+
+    public String getSku() {
+      return sku;
+    }
+
+    public String getAccountingCode() {
+      return accountingCode;
+    }
+
+    public String getAccountingCategory1() {
+      return accountingCategory1;
+    }
+
+    public String getAccountingCategory2() {
+      return accountingCategory2;
+    }
+
+    public String getAccountingCategory3() {
+      return accountingCategory3;
+    }
+
+    public String getAccountingCategory4() {
+      return accountingCategory4;
+    }
+
+    /** Get the form data for this request. */
+    public Map<String, Object> toFormData() {
+      Map<String, Object> formData = new LinkedHashMap<>();
+
+      if (this.sku != null) {
+
+        formData.put("sku", this.sku);
+      }
+
+      if (this.accountingCode != null) {
+
+        formData.put("accounting_code", this.accountingCode);
+      }
+
+      if (this.accountingCategory1 != null) {
+
+        formData.put("accounting_category1", this.accountingCategory1);
+      }
+
+      if (this.accountingCategory2 != null) {
+
+        formData.put("accounting_category2", this.accountingCategory2);
+      }
+
+      if (this.accountingCategory3 != null) {
+
+        formData.put("accounting_category3", this.accountingCategory3);
+      }
+
+      if (this.accountingCategory4 != null) {
+
+        formData.put("accounting_category4", this.accountingCategory4);
+      }
+
+      return formData;
+    }
+
+    /** Create a new builder for AccountingDetailParams. */
+    @Recommended(reason = "Preferred for reusability, validation, and LLM-friendliness")
+    public static AccountingDetailBuilder builder() {
+      return new AccountingDetailBuilder();
+    }
+
+    public static final class AccountingDetailBuilder {
+
+      private String sku;
+
+      private String accountingCode;
+
+      private String accountingCategory1;
+
+      private String accountingCategory2;
+
+      private String accountingCategory3;
+
+      private String accountingCategory4;
+
+      private AccountingDetailBuilder() {}
+
+      public AccountingDetailBuilder sku(String value) {
+        this.sku = value;
+        return this;
+      }
+
+      public AccountingDetailBuilder accountingCode(String value) {
+        this.accountingCode = value;
+        return this;
+      }
+
+      public AccountingDetailBuilder accountingCategory1(String value) {
+        this.accountingCategory1 = value;
+        return this;
+      }
+
+      public AccountingDetailBuilder accountingCategory2(String value) {
+        this.accountingCategory2 = value;
+        return this;
+      }
+
+      public AccountingDetailBuilder accountingCategory3(String value) {
+        this.accountingCategory3 = value;
+        return this;
+      }
+
+      public AccountingDetailBuilder accountingCategory4(String value) {
+        this.accountingCategory4 = value;
+        return this;
+      }
+
+      public AccountingDetailParams build() {
+        return new AccountingDetailParams(this);
+      }
     }
   }
 
