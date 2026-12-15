@@ -28,6 +28,196 @@ public class SubscriptionCreditRate extends Resource<SubscriptionCreditRate> {
         java-client version incompatibility. We suggest you to upgrade to the latest version */
     }
 
+    public enum ChangeOption {
+        GRANDFATHERED,
+        END_OF_TERM,
+        IMMEDIATELY,
+        _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+        java-client version incompatibility. We suggest you to upgrade to the latest version */
+    }
+
+    public enum VersionStatus {
+        SCHEDULED,
+        CURRENT,
+        SUPERSEDED,
+        _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+        java-client version incompatibility. We suggest you to upgrade to the latest version */
+    }
+
+    public static class ScheduledCreditRate extends Resource<ScheduledCreditRate> {
+        public enum Status {
+             ACTIVE,ARCHIVED,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public enum ConversionModel {
+             UNIT,PACKAGE,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public enum ChangeOption {
+             GRANDFATHERED,END_OF_TERM,IMMEDIATELY,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public ScheduledCreditRate(JSONObject jsonObj) {
+            super(jsonObj);
+        }
+
+        public String id() {
+            return reqString("id");
+        }
+
+        public String meteredFeatureId() {
+            return reqString("metered_feature_id");
+        }
+
+        public String creditUnitId() {
+            return reqString("credit_unit_id");
+        }
+
+        public String unit() {
+            return optString("unit");
+        }
+
+        public Status status() {
+            return optEnum("status", Status.class);
+        }
+
+        public ConversionModel conversionModel() {
+            return optEnum("conversion_model", ConversionModel.class);
+        }
+
+        public BigDecimal packageSize() {
+            return optBigDecimal("package_size");
+        }
+
+        public BigDecimal creditCost() {
+            return optBigDecimal("credit_cost");
+        }
+
+        public ChangeOption changeOption() {
+            return optEnum("change_option", ChangeOption.class);
+        }
+
+        public Long effectiveFrom() {
+            return optLong("effective_from");
+        }
+
+        public Long effectiveTo() {
+            return optLong("effective_to");
+        }
+
+        public Long version() {
+            return optLong("version");
+        }
+
+        public Timestamp updatedAt() {
+            return optTimestamp("updated_at");
+        }
+
+        public String note() {
+            return optString("note");
+        }
+
+        public String createdBy() {
+            return optString("created_by");
+        }
+
+        public Long createdAt() {
+            return optLong("created_at");
+        }
+
+        public String updatedBy() {
+            return optString("updated_by");
+        }
+
+    }
+
+    public static class ScheduledOverride extends Resource<ScheduledOverride> {
+        public enum ConversionModel {
+             UNIT,PACKAGE,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public ScheduledOverride(JSONObject jsonObj) {
+            super(jsonObj);
+        }
+
+        public String id() {
+            return reqString("id");
+        }
+
+        public String meteredFeatureId() {
+            return reqString("metered_feature_id");
+        }
+
+        public String creditUnitId() {
+            return reqString("credit_unit_id");
+        }
+
+        public String unit() {
+            return optString("unit");
+        }
+
+        public ConversionModel conversionModel() {
+            return optEnum("conversion_model", ConversionModel.class);
+        }
+
+        public BigDecimal packageSize() {
+            return optBigDecimal("package_size");
+        }
+
+        public BigDecimal creditCost() {
+            return optBigDecimal("credit_cost");
+        }
+
+        public Long effectiveFrom() {
+            return optLong("effective_from");
+        }
+
+        public Long version() {
+            return optLong("version");
+        }
+
+        public Timestamp updatedAt() {
+            return optTimestamp("updated_at");
+        }
+
+        public String note() {
+            return optString("note");
+        }
+
+        public String createdBy() {
+            return optString("created_by");
+        }
+
+        public Long createdAt() {
+            return optLong("created_at");
+        }
+
+        public String updatedBy() {
+            return optString("updated_by");
+        }
+
+        public Boolean deleted() {
+            return optBoolean("deleted");
+        }
+
+        public String subscriptionId() {
+            return reqString("subscription_id");
+        }
+
+        public Long creditRateVersion() {
+            return optLong("credit_rate_version");
+        }
+
+    }
+
     //Constructors
     //============
 
@@ -74,8 +264,16 @@ public class SubscriptionCreditRate extends Resource<SubscriptionCreditRate> {
         return optBigDecimal("credit_cost");
     }
 
+    public ChangeOption changeOption() {
+        return optEnum("change_option", ChangeOption.class);
+    }
+
     public Long effectiveFrom() {
         return optLong("effective_from");
+    }
+
+    public Long effectiveTo() {
+        return optLong("effective_to");
     }
 
     public Long version() {
@@ -116,6 +314,18 @@ public class SubscriptionCreditRate extends Resource<SubscriptionCreditRate> {
 
     public Long creditRateVersion() {
         return optLong("credit_rate_version");
+    }
+
+    public VersionStatus versionStatus() {
+        return optEnum("version_status", VersionStatus.class);
+    }
+
+    public SubscriptionCreditRate.ScheduledCreditRate scheduledCreditRate() {
+        return optSubResource("scheduled_credit_rate", SubscriptionCreditRate.ScheduledCreditRate.class);
+    }
+
+    public SubscriptionCreditRate.ScheduledOverride scheduledOverride() {
+        return optSubResource("scheduled_override", SubscriptionCreditRate.ScheduledOverride.class);
     }
 
     // Operations

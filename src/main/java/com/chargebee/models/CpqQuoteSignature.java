@@ -101,6 +101,18 @@ public class CpqQuoteSignature extends Resource<CpqQuoteSignature> {
         return reqTimestamp("modified_at");
     }
 
+    public String quoteId() {
+        return reqString("quote_id");
+    }
+
+    public Integer quoteVersion() {
+        return reqInteger("quote_version");
+    }
+
+    public String customerId() {
+        return reqString("customer_id");
+    }
+
     // Operations
     //===========
 

@@ -100,8 +100,62 @@ public class LedgerEntry extends Resource<LedgerEntry> {
         return reqTimestamp("modified_at");
     }
 
+    public Long sequenceNumber() {
+        return reqLong("sequence_number");
+    }
+
     // Operations
     //===========
 
+    public static LedgerEntryListLedgerEntriesRequest listLedgerEntries() {
+        String uri = uri("ledger_entries");
+        return new LedgerEntryListLedgerEntriesRequest(uri);
+    }
+
+
+    // Operation Request Classes
+    //==========================
+
+    public static class LedgerEntryListLedgerEntriesRequest extends ListRequest<LedgerEntryListLedgerEntriesRequest> {
+
+        private LedgerEntryListLedgerEntriesRequest(String uri) {
+            super(uri);
+        }
+    
+        public StringFilter<LedgerEntryListLedgerEntriesRequest> subscriptionId() {
+            return new StringFilter<LedgerEntryListLedgerEntriesRequest>("subscription_id",this);        
+        }
+
+
+        public StringFilter<LedgerEntryListLedgerEntriesRequest> unitId() {
+            return new StringFilter<LedgerEntryListLedgerEntriesRequest>("unit_id",this);        
+        }
+
+
+        public TimestampFilter<LedgerEntryListLedgerEntriesRequest> createdAt() {
+            return new TimestampFilter<LedgerEntryListLedgerEntriesRequest>("created_at",this);        
+        }
+
+
+        public EnumFilter<com.chargebee.models.enums.Type, LedgerEntryListLedgerEntriesRequest> type() {
+            return new EnumFilter<com.chargebee.models.enums.Type, LedgerEntryListLedgerEntriesRequest>("type",this).supportsMultiOperators(true);        
+        }
+
+
+        public LedgerEntryListLedgerEntriesRequest sortByCreatedAt(SortOrder order) {
+            params.addOpt("sort_by["+order.name().toLowerCase()+"]","created_at");
+            return this;
+        }
+        public LedgerEntryListLedgerEntriesRequest sortBySequenceNumber(SortOrder order) {
+            params.addOpt("sort_by["+order.name().toLowerCase()+"]","sequence_number");
+            return this;
+        }
+
+
+        @Override
+        public Params params() {
+            return params;
+        }
+    }
 
 }

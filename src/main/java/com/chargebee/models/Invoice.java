@@ -995,6 +995,10 @@ public class Invoice extends Resource<Invoice> {
     // Fields
     //=======
 
+    public String brandId() {
+        return optString("brand_id");
+    }
+
     public String id() {
         return reqString("id");
     }
@@ -1277,10 +1281,6 @@ public class Invoice extends Resource<Invoice> {
 
     public String businessEntityId() {
         return optString("business_entity_id");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     public Invoice.SiteDetailsAtCreation siteDetailsAtCreation() {

@@ -755,6 +755,10 @@ public class CreditNote extends Resource<CreditNote> {
     // Fields
     //=======
 
+    public String brandId() {
+        return optString("brand_id");
+    }
+
     public String id() {
         return reqString("id");
     }
@@ -937,10 +941,6 @@ public class CreditNote extends Resource<CreditNote> {
 
     public String businessEntityId() {
         return optString("business_entity_id");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     public CreditNote.ShippingAddress shippingAddress() {

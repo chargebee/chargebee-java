@@ -112,6 +112,10 @@ public class LedgerOperation extends Resource<LedgerOperation> {
         return optMap("metadata");
     }
 
+    public Long sequenceNumber() {
+        return reqLong("sequence_number");
+    }
+
     // Operations
     //===========
 
@@ -182,6 +186,10 @@ public class LedgerOperation extends Resource<LedgerOperation> {
 
         public LedgerOperationListLedgerOperationsRequest sortByCreatedAt(SortOrder order) {
             params.addOpt("sort_by["+order.name().toLowerCase()+"]","created_at");
+            return this;
+        }
+        public LedgerOperationListLedgerOperationsRequest sortBySequenceNumber(SortOrder order) {
+            params.addOpt("sort_by["+order.name().toLowerCase()+"]","sequence_number");
             return this;
         }
 
