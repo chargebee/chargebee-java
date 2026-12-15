@@ -76,6 +76,10 @@ public class HostedPage extends Resource<HostedPage> {
     // Fields
     //=======
 
+    public String brandId() {
+        return optString("brand_id");
+    }
+
     public String id() {
         return optString("id");
     }
@@ -131,10 +135,6 @@ public class HostedPage extends Resource<HostedPage> {
 
     public String businessEntityId() {
         return optString("business_entity_id");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     // Operations
@@ -1145,6 +1145,12 @@ public class HostedPage extends Resource<HostedPage> {
         }
 
 
+        public CheckoutOneTimeForItemsRequest checkoutControls(JSONObject checkoutControls) {
+            params.addOpt("checkout_controls", checkoutControls);
+            return this;
+        }
+
+
         public CheckoutOneTimeForItemsRequest customerId(String customerId) {
             params.addOpt("customer[id]", customerId);
             return this;
@@ -1620,6 +1626,12 @@ public class HostedPage extends Resource<HostedPage> {
 
         public CheckoutNewForItemsRequest showBillingFrequencySelector(Boolean showBillingFrequencySelector) {
             params.addOpt("show_billing_frequency_selector", showBillingFrequencySelector);
+            return this;
+        }
+
+
+        public CheckoutNewForItemsRequest checkoutControls(JSONObject checkoutControls) {
+            params.addOpt("checkout_controls", checkoutControls);
             return this;
         }
 
@@ -2481,6 +2493,12 @@ public class HostedPage extends Resource<HostedPage> {
 
         public CheckoutExistingForItemsRequest showBillingFrequencySelector(Boolean showBillingFrequencySelector) {
             params.addOpt("show_billing_frequency_selector", showBillingFrequencySelector);
+            return this;
+        }
+
+
+        public CheckoutExistingForItemsRequest checkoutControls(JSONObject checkoutControls) {
+            params.addOpt("checkout_controls", checkoutControls);
             return this;
         }
 

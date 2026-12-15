@@ -435,6 +435,10 @@ public class Customer extends Resource<Customer> {
     // Fields
     //=======
 
+    public String brandId() {
+        return optString("brand_id");
+    }
+
     public String id() {
         return reqString("id");
     }
@@ -698,10 +702,6 @@ public class Customer extends Resource<Customer> {
 
     public String entityIdentifierStandard() {
         return optString("entity_identifier_standard");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     // Operations

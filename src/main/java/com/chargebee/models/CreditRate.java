@@ -36,6 +36,107 @@ public class CreditRate extends Resource<CreditRate> {
         java-client version incompatibility. We suggest you to upgrade to the latest version */
     }
 
+    public enum VersionStatus {
+        SCHEDULED,
+        CURRENT,
+        SUPERSEDED,
+        _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+        java-client version incompatibility. We suggest you to upgrade to the latest version */
+    }
+
+    public static class ScheduledCreditRate extends Resource<ScheduledCreditRate> {
+        public enum Status {
+             ACTIVE,ARCHIVED,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public enum ConversionModel {
+             UNIT,PACKAGE,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public enum ChangeOption {
+             GRANDFATHERED,END_OF_TERM,IMMEDIATELY,
+            _UNKNOWN; /*Indicates unexpected value for this enum. You can get this when there is a
+            java-client version incompatibility. We suggest you to upgrade to the latest version */ 
+        }
+
+        public ScheduledCreditRate(JSONObject jsonObj) {
+            super(jsonObj);
+        }
+
+        public String id() {
+            return reqString("id");
+        }
+
+        public String meteredFeatureId() {
+            return reqString("metered_feature_id");
+        }
+
+        public String creditUnitId() {
+            return reqString("credit_unit_id");
+        }
+
+        public String unit() {
+            return optString("unit");
+        }
+
+        public Status status() {
+            return optEnum("status", Status.class);
+        }
+
+        public ConversionModel conversionModel() {
+            return optEnum("conversion_model", ConversionModel.class);
+        }
+
+        public BigDecimal packageSize() {
+            return optBigDecimal("package_size");
+        }
+
+        public BigDecimal creditCost() {
+            return optBigDecimal("credit_cost");
+        }
+
+        public ChangeOption changeOption() {
+            return optEnum("change_option", ChangeOption.class);
+        }
+
+        public Long effectiveFrom() {
+            return optLong("effective_from");
+        }
+
+        public Long effectiveTo() {
+            return optLong("effective_to");
+        }
+
+        public Long version() {
+            return optLong("version");
+        }
+
+        public Timestamp updatedAt() {
+            return optTimestamp("updated_at");
+        }
+
+        public String note() {
+            return optString("note");
+        }
+
+        public String createdBy() {
+            return optString("created_by");
+        }
+
+        public Long createdAt() {
+            return optLong("created_at");
+        }
+
+        public String updatedBy() {
+            return optString("updated_by");
+        }
+
+    }
+
     //Constructors
     //============
 
@@ -122,6 +223,14 @@ public class CreditRate extends Resource<CreditRate> {
         return optString("updated_by");
     }
 
+    public VersionStatus versionStatus() {
+        return optEnum("version_status", VersionStatus.class);
+    }
+
+    public CreditRate.ScheduledCreditRate scheduledCreditRate() {
+        return optSubResource("scheduled_credit_rate", CreditRate.ScheduledCreditRate.class);
+    }
+
     // Operations
     //===========
 
@@ -140,19 +249,9 @@ public class CreditRate extends Resource<CreditRate> {
         return new Request(Method.GET, uri);
     }
 
-    public static SetCreditRateOverrideRequest setCreditRateOverride(String id) {
-        String uri = uri("metered_features", nullCheck(id), "set_credit_rate_override");
-        return new SetCreditRateOverrideRequest(Method.POST, uri);
-    }
-
-    public static RetrieveCreditRateOverrideRequest retrieveCreditRateOverride(String id) {
-        String uri = uri("metered_features", nullCheck(id), "credit_rate_override");
-        return new RetrieveCreditRateOverrideRequest(Method.GET, uri);
-    }
-
-    public static RemoveCreditRateOverrideRequest removeCreditRateOverride(String id) {
-        String uri = uri("metered_features", nullCheck(id), "remove_credit_rate_override");
-        return new RemoveCreditRateOverrideRequest(Method.POST, uri);
+    public static CancelScheduledCreditRateChangeRequest cancelScheduledCreditRateChange(String id) {
+        String uri = uri("metered_features", nullCheck(id), "cancel_scheduled_credit_rate_change");
+        return new CancelScheduledCreditRateChangeRequest(Method.POST, uri);
     }
 
     public static ListRequest listCreditRateVersionsForMeteredFeature(String id) {
@@ -218,6 +317,12 @@ public class CreditRate extends Resource<CreditRate> {
         }
 
 
+        public UpdateCreditRateRequest effectiveFrom(Long effectiveFrom) {
+            params.addOpt("effective_from", effectiveFrom);
+            return this;
+        }
+
+
         public UpdateCreditRateRequest conversionModel(CreditRate.ConversionModel conversionModel) {
             params.addOpt("conversion_model", conversionModel);
             return this;
@@ -248,80 +353,14 @@ public class CreditRate extends Resource<CreditRate> {
         }
     }
 
-    public static class SetCreditRateOverrideRequest extends Request<SetCreditRateOverrideRequest> {
+    public static class CancelScheduledCreditRateChangeRequest extends Request<CancelScheduledCreditRateChangeRequest> {
 
-        private SetCreditRateOverrideRequest(Method httpMeth, String uri) {
+        private CancelScheduledCreditRateChangeRequest(Method httpMeth, String uri) {
             super(httpMeth, uri);
         }
     
-        public SetCreditRateOverrideRequest subscriptionId(String subscriptionId) {
-            params.add("subscription_id", subscriptionId);
-            return this;
-        }
-
-
-        public SetCreditRateOverrideRequest conversionModel(CreditRate.ConversionModel conversionModel) {
-            params.add("conversion_model", conversionModel);
-            return this;
-        }
-
-
-        public SetCreditRateOverrideRequest packageSize(BigDecimal packageSize) {
-            params.addOpt("package_size", packageSize);
-            return this;
-        }
-
-
-        public SetCreditRateOverrideRequest creditCost(BigDecimal creditCost) {
-            params.add("credit_cost", creditCost);
-            return this;
-        }
-
-
-        public SetCreditRateOverrideRequest note(String note) {
-            params.addOpt("note", note);
-            return this;
-        }
-
-
-        @Override
-        public Params params() {
-            return params;
-        }
-    }
-
-    public static class RetrieveCreditRateOverrideRequest extends Request<RetrieveCreditRateOverrideRequest> {
-
-        private RetrieveCreditRateOverrideRequest(Method httpMeth, String uri) {
-            super(httpMeth, uri);
-        }
-    
-        public RetrieveCreditRateOverrideRequest subscriptionId(String subscriptionId) {
-            params.add("subscription_id", subscriptionId);
-            return this;
-        }
-
-
-        @Override
-        public Params params() {
-            return params;
-        }
-    }
-
-    public static class RemoveCreditRateOverrideRequest extends Request<RemoveCreditRateOverrideRequest> {
-
-        private RemoveCreditRateOverrideRequest(Method httpMeth, String uri) {
-            super(httpMeth, uri);
-        }
-    
-        public RemoveCreditRateOverrideRequest subscriptionId(String subscriptionId) {
-            params.add("subscription_id", subscriptionId);
-            return this;
-        }
-
-
-        public RemoveCreditRateOverrideRequest note(String note) {
-            params.addOpt("note", note);
+        public CancelScheduledCreditRateChangeRequest version(Long version) {
+            params.add("version", version);
             return this;
         }
 

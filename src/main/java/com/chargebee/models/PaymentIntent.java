@@ -197,6 +197,10 @@ public class PaymentIntent extends Resource<PaymentIntent> {
     // Fields
     //=======
 
+    public String brandId() {
+        return optString("brand_id");
+    }
+
     public String id() {
         return reqString("id");
     }
@@ -279,10 +283,6 @@ public class PaymentIntent extends Resource<PaymentIntent> {
 
     public String businessEntityId() {
         return optString("business_entity_id");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     // Operations

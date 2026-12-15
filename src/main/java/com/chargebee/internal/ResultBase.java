@@ -444,6 +444,10 @@ public class ResultBase {
         return (MeteredFeature)get("metered_feature");
     }
 
+    public MeterConfiguration meterConfiguration() {
+        return (MeterConfiguration)get("meter_configuration");
+    }
+
     public CustomDataSchema customDataSchema() {
         return (CustomDataSchema)get("custom_data_schema");
     }

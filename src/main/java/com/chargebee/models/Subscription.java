@@ -712,6 +712,10 @@ public class Subscription extends Resource<Subscription> {
     // Fields
     //=======
 
+    public String brandId() {
+        return optString("brand_id");
+    }
+
     public String id() {
         return reqString("id");
     }
@@ -1028,10 +1032,6 @@ public class Subscription extends Resource<Subscription> {
 
     public Boolean decommissioned() {
         return reqBoolean("decommissioned");
-    }
-
-    public String brandId() {
-        return optString("brand_id");
     }
 
     @Deprecated
