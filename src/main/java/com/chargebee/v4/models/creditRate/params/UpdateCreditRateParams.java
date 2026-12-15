@@ -16,6 +16,8 @@ public final class UpdateCreditRateParams {
 
   private final ChangeOption changeOption;
 
+  private final Long effectiveFrom;
+
   private final ConversionModel conversionModel;
 
   private final BigDecimal packageSize;
@@ -28,6 +30,8 @@ public final class UpdateCreditRateParams {
 
     this.changeOption = builder.changeOption;
 
+    this.effectiveFrom = builder.effectiveFrom;
+
     this.conversionModel = builder.conversionModel;
 
     this.packageSize = builder.packageSize;
@@ -39,6 +43,10 @@ public final class UpdateCreditRateParams {
 
   public ChangeOption getChangeOption() {
     return changeOption;
+  }
+
+  public Long getEffectiveFrom() {
+    return effectiveFrom;
   }
 
   public ConversionModel getConversionModel() {
@@ -64,6 +72,11 @@ public final class UpdateCreditRateParams {
     if (this.changeOption != null) {
 
       formData.put("change_option", this.changeOption);
+    }
+
+    if (this.effectiveFrom != null) {
+
+      formData.put("effective_from", this.effectiveFrom);
     }
 
     if (this.conversionModel != null) {
@@ -99,6 +112,8 @@ public final class UpdateCreditRateParams {
 
     private ChangeOption changeOption;
 
+    private Long effectiveFrom;
+
     private ConversionModel conversionModel;
 
     private BigDecimal packageSize;
@@ -111,6 +126,11 @@ public final class UpdateCreditRateParams {
 
     public UpdateCreditRateBuilder changeOption(ChangeOption value) {
       this.changeOption = value;
+      return this;
+    }
+
+    public UpdateCreditRateBuilder effectiveFrom(Long value) {
+      this.effectiveFrom = value;
       return this;
     }
 

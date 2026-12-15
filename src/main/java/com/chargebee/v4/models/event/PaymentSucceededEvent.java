@@ -12,6 +12,8 @@ import com.google.gson.JsonObject;
 
 import com.chargebee.v4.models.customer.Customer;
 
+import com.chargebee.v4.models.paymentIntent.PaymentIntent;
+
 import com.chargebee.v4.models.transaction.Transaction;
 
 import com.chargebee.v4.models.subscription.Subscription;
@@ -148,6 +150,7 @@ public class PaymentSucceededEvent {
     private Customer customer;
     private Subscription subscription;
     private Card card;
+    private PaymentIntent paymentIntent;
 
     public Transaction getTransaction() {
       return transaction;
@@ -167,6 +170,10 @@ public class PaymentSucceededEvent {
 
     public Card getCard() {
       return card;
+    }
+
+    public PaymentIntent getPaymentIntent() {
+      return paymentIntent;
     }
 
     public static Content fromJson(String json) {
@@ -205,6 +212,11 @@ public class PaymentSucceededEvent {
         obj.card = Card.fromJson(__cardObj);
       }
 
+      JsonObject __paymentIntentObj = JsonUtil.getJsonObject(jsonObj, "payment_intent");
+      if (__paymentIntentObj != null) {
+        obj.paymentIntent = PaymentIntent.fromJson(__paymentIntentObj);
+      }
+
       return obj;
     }
 
@@ -221,6 +233,8 @@ public class PaymentSucceededEvent {
           + subscription
           + ", card="
           + card
+          + ", paymentIntent="
+          + paymentIntent
           + "}";
     }
 
@@ -234,13 +248,15 @@ public class PaymentSucceededEvent {
           && java.util.Objects.equals(invoice, that.invoice)
           && java.util.Objects.equals(customer, that.customer)
           && java.util.Objects.equals(subscription, that.subscription)
-          && java.util.Objects.equals(card, that.card);
+          && java.util.Objects.equals(card, that.card)
+          && java.util.Objects.equals(paymentIntent, that.paymentIntent);
     }
 
     @Override
     public int hashCode() {
 
-      return java.util.Objects.hash(transaction, invoice, customer, subscription, card);
+      return java.util.Objects.hash(
+          transaction, invoice, customer, subscription, card, paymentIntent);
     }
   }
 }

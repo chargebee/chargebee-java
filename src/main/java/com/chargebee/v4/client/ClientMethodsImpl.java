@@ -20,6 +20,8 @@ import com.chargebee.v4.services.LedgerAccountBalanceService;
 
 import com.chargebee.v4.services.QuoteService;
 
+import com.chargebee.v4.services.MeterConfigurationService;
+
 import com.chargebee.v4.services.EstimateService;
 
 import com.chargebee.v4.services.PaymentSourceService;
@@ -152,6 +154,8 @@ import com.chargebee.v4.services.MeterService;
 
 import com.chargebee.v4.services.EntitlementService;
 
+import com.chargebee.v4.services.CreditRateOverrideService;
+
 import com.chargebee.v4.services.LedgerOperationService;
 
 import com.chargebee.v4.services.PaymentScheduleService;
@@ -163,6 +167,8 @@ import com.chargebee.v4.services.AlertStatusService;
 import com.chargebee.v4.services.SubscriptionSettingService;
 
 import com.chargebee.v4.services.PaymentIntentService;
+
+import com.chargebee.v4.services.LedgerEntryService;
 
 import com.chargebee.v4.services.AttachedItemService;
 
@@ -278,6 +284,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   @Override
   public QuoteService quotes() {
     return getServiceRegistry().quotes();
+  }
+
+  @Override
+  public MeterConfigurationService meterConfigurations() {
+    return getServiceRegistry().meterConfigurations();
   }
 
   @Override
@@ -611,6 +622,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   }
 
   @Override
+  public CreditRateOverrideService creditRateOverrides() {
+    return getServiceRegistry().creditRateOverrides();
+  }
+
+  @Override
   public LedgerOperationService ledgerOperations() {
     return getServiceRegistry().ledgerOperations();
   }
@@ -638,6 +654,11 @@ abstract class ClientMethodsImpl implements ClientMethods {
   @Override
   public PaymentIntentService paymentIntents() {
     return getServiceRegistry().paymentIntents();
+  }
+
+  @Override
+  public LedgerEntryService ledgerEntries() {
+    return getServiceRegistry().ledgerEntries();
   }
 
   @Override

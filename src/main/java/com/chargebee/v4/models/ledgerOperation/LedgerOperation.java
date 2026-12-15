@@ -29,6 +29,7 @@ public class LedgerOperation {
   private Timestamp createdAt;
   private Timestamp modifiedAt;
   private java.util.Map<String, Object> metadata;
+  private Long sequenceNumber;
 
   public String getId() {
     return id;
@@ -92,6 +93,10 @@ public class LedgerOperation {
 
   public java.util.Map<String, Object> getMetadata() {
     return metadata;
+  }
+
+  public Long getSequenceNumber() {
+    return sequenceNumber;
   }
 
   public enum UnitType {
@@ -211,6 +216,8 @@ public class LedgerOperation {
             ? JsonUtil.parseJsonObjectToMap(__metadataObj)
             : new java.util.HashMap<>();
 
+    obj.sequenceNumber = JsonUtil.getLong(jsonObj, "sequence_number");
+
     return obj;
   }
 
@@ -249,6 +256,8 @@ public class LedgerOperation {
         + modifiedAt
         + ", metadata="
         + metadata
+        + ", sequenceNumber="
+        + sequenceNumber
         + "}";
   }
 
@@ -273,7 +282,8 @@ public class LedgerOperation {
         && java.util.Objects.equals(autoReleaseTimestamp, that.autoReleaseTimestamp)
         && java.util.Objects.equals(createdAt, that.createdAt)
         && java.util.Objects.equals(modifiedAt, that.modifiedAt)
-        && java.util.Objects.equals(metadata, that.metadata);
+        && java.util.Objects.equals(metadata, that.metadata)
+        && java.util.Objects.equals(sequenceNumber, that.sequenceNumber);
   }
 
   @Override
@@ -295,6 +305,7 @@ public class LedgerOperation {
         autoReleaseTimestamp,
         createdAt,
         modifiedAt,
-        metadata);
+        metadata,
+        sequenceNumber);
   }
 }

@@ -14,6 +14,7 @@ import java.util.List;
 
 public class PaymentIntent {
 
+  private String brandId;
   private String id;
   private Status status;
   private String currencyCode;
@@ -32,10 +33,13 @@ public class PaymentIntent {
   private String customerId;
   private String gateway;
   private String businessEntityId;
-  private String brandId;
   private ActivePaymentAttempt activePaymentAttempt;
   private List<PaymentAttempts> paymentAttempts;
   private PaymentIntentMetadata paymentIntentMetadata;
+
+  public String getBrandId() {
+    return brandId;
+  }
 
   public String getId() {
     return id;
@@ -107,10 +111,6 @@ public class PaymentIntent {
 
   public String getBusinessEntityId() {
     return businessEntityId;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public ActivePaymentAttempt getActivePaymentAttempt() {
@@ -324,6 +324,8 @@ public class PaymentIntent {
   public static PaymentIntent fromJson(JsonObject jsonObj) {
     PaymentIntent obj = new PaymentIntent();
 
+    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
+
     obj.id = JsonUtil.getString(jsonObj, "id");
 
     obj.status = Status.fromString(JsonUtil.getString(jsonObj, "status"));
@@ -366,8 +368,6 @@ public class PaymentIntent {
 
     obj.businessEntityId = JsonUtil.getString(jsonObj, "business_entity_id");
 
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
-
     JsonObject __activePaymentAttemptObj =
         JsonUtil.getJsonObject(jsonObj, "active_payment_attempt");
     if (__activePaymentAttemptObj != null) {
@@ -390,7 +390,9 @@ public class PaymentIntent {
   @Override
   public String toString() {
     return "PaymentIntent{"
-        + "id="
+        + "brandId="
+        + brandId
+        + ", id="
         + id
         + ", status="
         + status
@@ -426,8 +428,6 @@ public class PaymentIntent {
         + gateway
         + ", businessEntityId="
         + businessEntityId
-        + ", brandId="
-        + brandId
         + ", activePaymentAttempt="
         + activePaymentAttempt
         + ", paymentAttempts="
@@ -443,7 +443,8 @@ public class PaymentIntent {
     if (o == null || getClass() != o.getClass()) return false;
 
     PaymentIntent that = (PaymentIntent) o;
-    return java.util.Objects.equals(id, that.id)
+    return java.util.Objects.equals(brandId, that.brandId)
+        && java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(status, that.status)
         && java.util.Objects.equals(currencyCode, that.currencyCode)
         && java.util.Objects.equals(amount, that.amount)
@@ -461,7 +462,6 @@ public class PaymentIntent {
         && java.util.Objects.equals(customerId, that.customerId)
         && java.util.Objects.equals(gateway, that.gateway)
         && java.util.Objects.equals(businessEntityId, that.businessEntityId)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(activePaymentAttempt, that.activePaymentAttempt)
         && java.util.Objects.equals(paymentAttempts, that.paymentAttempts)
         && java.util.Objects.equals(paymentIntentMetadata, that.paymentIntentMetadata);
@@ -471,6 +471,7 @@ public class PaymentIntent {
   public int hashCode() {
 
     return java.util.Objects.hash(
+        brandId,
         id,
         status,
         currencyCode,
@@ -489,7 +490,6 @@ public class PaymentIntent {
         customerId,
         gateway,
         businessEntityId,
-        brandId,
         activePaymentAttempt,
         paymentAttempts,
         paymentIntentMetadata);

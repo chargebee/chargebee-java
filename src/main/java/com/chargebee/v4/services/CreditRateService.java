@@ -15,13 +15,9 @@ import java.util.concurrent.CompletableFuture;
 
 import com.chargebee.v4.models.creditRate.params.ListCreditRateVersionsForMeteredFeatureParams;
 
-import com.chargebee.v4.models.creditRate.params.RemoveCreditRateOverrideParams;
-
-import com.chargebee.v4.models.creditRate.params.SetCreditRateOverrideParams;
+import com.chargebee.v4.models.creditRate.params.CancelScheduledCreditRateChangeParams;
 
 import com.chargebee.v4.models.creditRate.params.UpdateCreditRateParams;
-
-import com.chargebee.v4.models.creditRate.params.RetrieveCreditRateOverrideParams;
 
 import com.chargebee.v4.models.creditRate.params.CreateCreditRateParams;
 
@@ -29,13 +25,9 @@ import com.chargebee.v4.models.creditRate.responses.ListCreditRateVersionsForMet
 
 import com.chargebee.v4.models.creditRate.responses.RetrieveCreditRateResponse;
 
-import com.chargebee.v4.models.creditRate.responses.RemoveCreditRateOverrideResponse;
-
-import com.chargebee.v4.models.creditRate.responses.SetCreditRateOverrideResponse;
+import com.chargebee.v4.models.creditRate.responses.CancelScheduledCreditRateChangeResponse;
 
 import com.chargebee.v4.models.creditRate.responses.UpdateCreditRateResponse;
-
-import com.chargebee.v4.models.creditRate.responses.RetrieveCreditRateOverrideResponse;
 
 import com.chargebee.v4.models.creditRate.responses.CreateCreditRateResponse;
 
@@ -201,122 +193,67 @@ public final class CreditRateService extends BaseService<CreditRateService> {
             response -> RetrieveCreditRateResponse.fromJson(response.getBodyAsString(), response));
   }
 
-  /** removeCreditRateOverride a creditRate (executes immediately) - returns raw Response. */
-  Response removeCreditRateOverrideRaw(String meteredFeatureId) throws ChargebeeException {
+  /** cancelScheduledCreditRateChange a creditRate (executes immediately) - returns raw Response. */
+  Response cancelScheduledCreditRateChangeRaw(String meteredFeatureId) throws ChargebeeException {
     String path =
         buildPathWithParams(
-            "/metered_features/{metered-feature-id}/remove_credit_rate_override",
+            "/metered_features/{metered-feature-id}/cancel_scheduled_credit_rate_change",
             "metered-feature-id",
             meteredFeatureId);
 
-    return post("creditRate", "removeCreditRateOverride", path, null);
+    return post("creditRate", "cancelScheduledCreditRateChange", path, null);
   }
 
   /**
-   * removeCreditRateOverride a creditRate using immutable params (executes immediately) - returns
-   * raw Response.
+   * cancelScheduledCreditRateChange a creditRate using immutable params (executes immediately) -
+   * returns raw Response.
    */
-  Response removeCreditRateOverrideRaw(
-      String meteredFeatureId, RemoveCreditRateOverrideParams params) throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/remove_credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-    return post("creditRate", "removeCreditRateOverride", path, params.toFormData());
-  }
-
-  /**
-   * removeCreditRateOverride a creditRate using raw JSON payload (executes immediately) - returns
-   * raw Response.
-   */
-  Response removeCreditRateOverrideRaw(String meteredFeatureId, String jsonPayload)
+  Response cancelScheduledCreditRateChangeRaw(
+      String meteredFeatureId, CancelScheduledCreditRateChangeParams params)
       throws ChargebeeException {
     String path =
         buildPathWithParams(
-            "/metered_features/{metered-feature-id}/remove_credit_rate_override",
+            "/metered_features/{metered-feature-id}/cancel_scheduled_credit_rate_change",
             "metered-feature-id",
             meteredFeatureId);
-    return postJson("creditRate", "removeCreditRateOverride", path, jsonPayload);
+    return post("creditRate", "cancelScheduledCreditRateChange", path, params.toFormData());
   }
 
-  public RemoveCreditRateOverrideResponse removeCreditRateOverride(
-      String meteredFeatureId, RemoveCreditRateOverrideParams params) throws ChargebeeException {
-    Response response = removeCreditRateOverrideRaw(meteredFeatureId, params);
-    return RemoveCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response);
-  }
-
-  /** Async variant of removeCreditRateOverride for creditRate with params. */
-  public CompletableFuture<RemoveCreditRateOverrideResponse> removeCreditRateOverrideAsync(
-      String meteredFeatureId, RemoveCreditRateOverrideParams params) {
+  /**
+   * cancelScheduledCreditRateChange a creditRate using raw JSON payload (executes immediately) -
+   * returns raw Response.
+   */
+  Response cancelScheduledCreditRateChangeRaw(String meteredFeatureId, String jsonPayload)
+      throws ChargebeeException {
     String path =
         buildPathWithParams(
-            "/metered_features/{metered-feature-id}/remove_credit_rate_override",
+            "/metered_features/{metered-feature-id}/cancel_scheduled_credit_rate_change",
             "metered-feature-id",
             meteredFeatureId);
-    return postAsync("creditRate", "removeCreditRateOverride", path, params.toFormData())
+    return postJson("creditRate", "cancelScheduledCreditRateChange", path, jsonPayload);
+  }
+
+  public CancelScheduledCreditRateChangeResponse cancelScheduledCreditRateChange(
+      String meteredFeatureId, CancelScheduledCreditRateChangeParams params)
+      throws ChargebeeException {
+    Response response = cancelScheduledCreditRateChangeRaw(meteredFeatureId, params);
+    return CancelScheduledCreditRateChangeResponse.fromJson(response.getBodyAsString(), response);
+  }
+
+  /** Async variant of cancelScheduledCreditRateChange for creditRate with params. */
+  public CompletableFuture<CancelScheduledCreditRateChangeResponse>
+      cancelScheduledCreditRateChangeAsync(
+          String meteredFeatureId, CancelScheduledCreditRateChangeParams params) {
+    String path =
+        buildPathWithParams(
+            "/metered_features/{metered-feature-id}/cancel_scheduled_credit_rate_change",
+            "metered-feature-id",
+            meteredFeatureId);
+    return postAsync("creditRate", "cancelScheduledCreditRateChange", path, params.toFormData())
         .thenApply(
             response ->
-                RemoveCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response));
-  }
-
-  /** setCreditRateOverride a creditRate (executes immediately) - returns raw Response. */
-  Response setCreditRateOverrideRaw(String meteredFeatureId) throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/set_credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-
-    return post("creditRate", "setCreditRateOverride", path, null);
-  }
-
-  /**
-   * setCreditRateOverride a creditRate using immutable params (executes immediately) - returns raw
-   * Response.
-   */
-  Response setCreditRateOverrideRaw(String meteredFeatureId, SetCreditRateOverrideParams params)
-      throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/set_credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-    return post("creditRate", "setCreditRateOverride", path, params.toFormData());
-  }
-
-  /**
-   * setCreditRateOverride a creditRate using raw JSON payload (executes immediately) - returns raw
-   * Response.
-   */
-  Response setCreditRateOverrideRaw(String meteredFeatureId, String jsonPayload)
-      throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/set_credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-    return postJson("creditRate", "setCreditRateOverride", path, jsonPayload);
-  }
-
-  public SetCreditRateOverrideResponse setCreditRateOverride(
-      String meteredFeatureId, SetCreditRateOverrideParams params) throws ChargebeeException {
-    Response response = setCreditRateOverrideRaw(meteredFeatureId, params);
-    return SetCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response);
-  }
-
-  /** Async variant of setCreditRateOverride for creditRate with params. */
-  public CompletableFuture<SetCreditRateOverrideResponse> setCreditRateOverrideAsync(
-      String meteredFeatureId, SetCreditRateOverrideParams params) {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/set_credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-    return postAsync("creditRate", "setCreditRateOverride", path, params.toFormData())
-        .thenApply(
-            response ->
-                SetCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response));
+                CancelScheduledCreditRateChangeResponse.fromJson(
+                    response.getBodyAsString(), response));
   }
 
   /** updateCreditRate a creditRate (executes immediately) - returns raw Response. */
@@ -375,80 +312,6 @@ public final class CreditRateService extends BaseService<CreditRateService> {
     return postAsync("creditRate", "updateCreditRate", path, params.toFormData())
         .thenApply(
             response -> UpdateCreditRateResponse.fromJson(response.getBodyAsString(), response));
-  }
-
-  /** retrieveCreditRateOverride a creditRate (executes immediately) - returns raw Response. */
-  Response retrieveCreditRateOverrideRaw(String meteredFeatureId) throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-
-    return get("creditRate", "retrieveCreditRateOverride", path, null);
-  }
-
-  /**
-   * retrieveCreditRateOverride a creditRate using immutable params (executes immediately) - returns
-   * raw Response.
-   */
-  Response retrieveCreditRateOverrideRaw(
-      String meteredFeatureId, RetrieveCreditRateOverrideParams params) throws ChargebeeException {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-    return get(
-        "creditRate",
-        "retrieveCreditRateOverride",
-        path,
-        params != null ? params.toQueryParams() : null);
-  }
-
-  public RetrieveCreditRateOverrideResponse retrieveCreditRateOverride(
-      String meteredFeatureId, RetrieveCreditRateOverrideParams params) throws ChargebeeException {
-    Response response = retrieveCreditRateOverrideRaw(meteredFeatureId, params);
-    return RetrieveCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response);
-  }
-
-  /** Async variant of retrieveCreditRateOverride for creditRate with params. */
-  public CompletableFuture<RetrieveCreditRateOverrideResponse> retrieveCreditRateOverrideAsync(
-      String meteredFeatureId, RetrieveCreditRateOverrideParams params) {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-    return getAsync(
-            "creditRate",
-            "retrieveCreditRateOverride",
-            path,
-            params != null ? params.toQueryParams() : null)
-        .thenApply(
-            response ->
-                RetrieveCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response));
-  }
-
-  public RetrieveCreditRateOverrideResponse retrieveCreditRateOverride(String meteredFeatureId)
-      throws ChargebeeException {
-    Response response = retrieveCreditRateOverrideRaw(meteredFeatureId);
-    return RetrieveCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response);
-  }
-
-  /** Async variant of retrieveCreditRateOverride for creditRate without params. */
-  public CompletableFuture<RetrieveCreditRateOverrideResponse> retrieveCreditRateOverrideAsync(
-      String meteredFeatureId) {
-    String path =
-        buildPathWithParams(
-            "/metered_features/{metered-feature-id}/credit_rate_override",
-            "metered-feature-id",
-            meteredFeatureId);
-
-    return getAsync("creditRate", "retrieveCreditRateOverride", path, null)
-        .thenApply(
-            response ->
-                RetrieveCreditRateOverrideResponse.fromJson(response.getBodyAsString(), response));
   }
 
   /** createCreditRate a creditRate (executes immediately) - returns raw Response. */

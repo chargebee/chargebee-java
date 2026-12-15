@@ -13,6 +13,7 @@ import java.sql.Timestamp;
 
 public class HostedPage {
 
+  private String brandId;
   private String id;
   private Type type;
   private String url;
@@ -27,8 +28,11 @@ public class HostedPage {
   private Long resourceVersion;
   private java.util.Map<String, Object> checkoutInfo;
   private String businessEntityId;
-  private String brandId;
   private Boolean embed;
+
+  public String getBrandId() {
+    return brandId;
+  }
 
   public String getId() {
     return id;
@@ -85,10 +89,6 @@ public class HostedPage {
 
   public String getBusinessEntityId() {
     return businessEntityId;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public Boolean getEmbed() {
@@ -248,6 +248,8 @@ public class HostedPage {
   public static HostedPage fromJson(JsonObject jsonObj) {
     HostedPage obj = new HostedPage();
 
+    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
+
     obj.id = JsonUtil.getString(jsonObj, "id");
 
     obj.type = Type.fromString(JsonUtil.getString(jsonObj, "type"));
@@ -284,8 +286,6 @@ public class HostedPage {
 
     obj.businessEntityId = JsonUtil.getString(jsonObj, "business_entity_id");
 
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
-
     obj.embed = JsonUtil.getBoolean(jsonObj, "embed");
 
     return obj;
@@ -294,7 +294,9 @@ public class HostedPage {
   @Override
   public String toString() {
     return "HostedPage{"
-        + "id="
+        + "brandId="
+        + brandId
+        + ", id="
         + id
         + ", type="
         + type
@@ -322,8 +324,6 @@ public class HostedPage {
         + checkoutInfo
         + ", businessEntityId="
         + businessEntityId
-        + ", brandId="
-        + brandId
         + ", embed="
         + embed
         + "}";
@@ -335,7 +335,8 @@ public class HostedPage {
     if (o == null || getClass() != o.getClass()) return false;
 
     HostedPage that = (HostedPage) o;
-    return java.util.Objects.equals(id, that.id)
+    return java.util.Objects.equals(brandId, that.brandId)
+        && java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(type, that.type)
         && java.util.Objects.equals(url, that.url)
         && java.util.Objects.equals(state, that.state)
@@ -349,7 +350,6 @@ public class HostedPage {
         && java.util.Objects.equals(resourceVersion, that.resourceVersion)
         && java.util.Objects.equals(checkoutInfo, that.checkoutInfo)
         && java.util.Objects.equals(businessEntityId, that.businessEntityId)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(embed, that.embed);
   }
 
@@ -357,6 +357,7 @@ public class HostedPage {
   public int hashCode() {
 
     return java.util.Objects.hash(
+        brandId,
         id,
         type,
         url,
@@ -371,7 +372,6 @@ public class HostedPage {
         resourceVersion,
         checkoutInfo,
         businessEntityId,
-        brandId,
         embed);
   }
 }

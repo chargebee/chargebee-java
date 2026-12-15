@@ -28,6 +28,7 @@ public class LedgerEntry {
   private String grantBlockId;
   private Timestamp createdAt;
   private Timestamp modifiedAt;
+  private Long sequenceNumber;
 
   public String getId() {
     return id;
@@ -87,6 +88,10 @@ public class LedgerEntry {
 
   public Timestamp getModifiedAt() {
     return modifiedAt;
+  }
+
+  public Long getSequenceNumber() {
+    return sequenceNumber;
   }
 
   public enum UnitType {
@@ -216,6 +221,8 @@ public class LedgerEntry {
 
     obj.modifiedAt = JsonUtil.getTimestamp(jsonObj, "modified_at");
 
+    obj.sequenceNumber = JsonUtil.getLong(jsonObj, "sequence_number");
+
     return obj;
   }
 
@@ -252,6 +259,8 @@ public class LedgerEntry {
         + createdAt
         + ", modifiedAt="
         + modifiedAt
+        + ", sequenceNumber="
+        + sequenceNumber
         + "}";
   }
 
@@ -275,7 +284,8 @@ public class LedgerEntry {
         && java.util.Objects.equals(ledgerOperationId, that.ledgerOperationId)
         && java.util.Objects.equals(grantBlockId, that.grantBlockId)
         && java.util.Objects.equals(createdAt, that.createdAt)
-        && java.util.Objects.equals(modifiedAt, that.modifiedAt);
+        && java.util.Objects.equals(modifiedAt, that.modifiedAt)
+        && java.util.Objects.equals(sequenceNumber, that.sequenceNumber);
   }
 
   @Override
@@ -296,6 +306,7 @@ public class LedgerEntry {
         ledgerOperationId,
         grantBlockId,
         createdAt,
-        modifiedAt);
+        modifiedAt,
+        sequenceNumber);
   }
 }

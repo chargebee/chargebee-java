@@ -402,6 +402,16 @@ public class Event {
 
     QUOTE_DELETED("quote_deleted"),
 
+    QUOTE_SIGNATURE_CREATED("quote_signature_created"),
+
+    QUOTE_SIGNATURE_UPDATED("quote_signature_updated"),
+
+    QUOTE_SIGNATURE_SIGNED("quote_signature_signed"),
+
+    QUOTE_SIGNATURE_DECLINED("quote_signature_declined"),
+
+    QUOTE_SIGNATURE_CANCELLED("quote_signature_cancelled"),
+
     TAX_WITHHELD_RECORDED("tax_withheld_recorded"),
 
     TAX_WITHHELD_DELETED("tax_withheld_deleted"),

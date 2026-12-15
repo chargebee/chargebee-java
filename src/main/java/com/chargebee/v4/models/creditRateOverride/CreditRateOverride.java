@@ -32,6 +32,8 @@ public class CreditRateOverride {
   private Boolean deleted;
   private String subscriptionId;
   private Long creditRateVersion;
+  private VersionStatus versionStatus;
+  private ScheduledOverride scheduledOverride;
 
   public String getId() {
     return id;
@@ -105,6 +107,14 @@ public class CreditRateOverride {
     return creditRateVersion;
   }
 
+  public VersionStatus getVersionStatus() {
+    return versionStatus;
+  }
+
+  public ScheduledOverride getScheduledOverride() {
+    return scheduledOverride;
+  }
+
   public enum ConversionModel {
     UNIT("unit"),
 
@@ -125,6 +135,36 @@ public class CreditRateOverride {
     public static ConversionModel fromString(String value) {
       if (value == null) return _UNKNOWN;
       for (ConversionModel enumValue : ConversionModel.values()) {
+        if (enumValue.value != null && enumValue.value.equals(value)) {
+          return enumValue;
+        }
+      }
+      return _UNKNOWN;
+    }
+  }
+
+  public enum VersionStatus {
+    SCHEDULED("scheduled"),
+
+    CURRENT("current"),
+
+    SUPERSEDED("superseded"),
+
+    /** An enum member indicating that VersionStatus was instantiated with an unknown value. */
+    _UNKNOWN(null);
+    private final String value;
+
+    VersionStatus(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    public static VersionStatus fromString(String value) {
+      if (value == null) return _UNKNOWN;
+      for (VersionStatus enumValue : VersionStatus.values()) {
         if (enumValue.value != null && enumValue.value.equals(value)) {
           return enumValue;
         }
@@ -181,6 +221,13 @@ public class CreditRateOverride {
 
     obj.creditRateVersion = JsonUtil.getLong(jsonObj, "credit_rate_version");
 
+    obj.versionStatus = VersionStatus.fromString(JsonUtil.getString(jsonObj, "version_status"));
+
+    JsonObject __scheduledOverrideObj = JsonUtil.getJsonObject(jsonObj, "scheduled_override");
+    if (__scheduledOverrideObj != null) {
+      obj.scheduledOverride = ScheduledOverride.fromJson(__scheduledOverrideObj);
+    }
+
     return obj;
   }
 
@@ -223,6 +270,10 @@ public class CreditRateOverride {
         + subscriptionId
         + ", creditRateVersion="
         + creditRateVersion
+        + ", versionStatus="
+        + versionStatus
+        + ", scheduledOverride="
+        + scheduledOverride
         + "}";
   }
 
@@ -249,7 +300,9 @@ public class CreditRateOverride {
         && java.util.Objects.equals(updatedBy, that.updatedBy)
         && java.util.Objects.equals(deleted, that.deleted)
         && java.util.Objects.equals(subscriptionId, that.subscriptionId)
-        && java.util.Objects.equals(creditRateVersion, that.creditRateVersion);
+        && java.util.Objects.equals(creditRateVersion, that.creditRateVersion)
+        && java.util.Objects.equals(versionStatus, that.versionStatus)
+        && java.util.Objects.equals(scheduledOverride, that.scheduledOverride);
   }
 
   @Override
@@ -273,6 +326,262 @@ public class CreditRateOverride {
         updatedBy,
         deleted,
         subscriptionId,
-        creditRateVersion);
+        creditRateVersion,
+        versionStatus,
+        scheduledOverride);
+  }
+
+  public static class ScheduledOverride {
+
+    private String id;
+    private String meteredFeatureId;
+    private String creditUnitId;
+    private String unit;
+    private ConversionModel conversionModel;
+    private BigDecimal packageSize;
+    private BigDecimal creditCost;
+    private Long effectiveFrom;
+    private Long version;
+    private Timestamp updatedAt;
+    private String note;
+    private String createdBy;
+    private Long createdAt;
+    private String updatedBy;
+    private Boolean deleted;
+    private String subscriptionId;
+    private Long creditRateVersion;
+
+    public String getId() {
+      return id;
+    }
+
+    public String getMeteredFeatureId() {
+      return meteredFeatureId;
+    }
+
+    public String getCreditUnitId() {
+      return creditUnitId;
+    }
+
+    public String getUnit() {
+      return unit;
+    }
+
+    public ConversionModel getConversionModel() {
+      return conversionModel;
+    }
+
+    public BigDecimal getPackageSize() {
+      return packageSize;
+    }
+
+    public BigDecimal getCreditCost() {
+      return creditCost;
+    }
+
+    public Long getEffectiveFrom() {
+      return effectiveFrom;
+    }
+
+    public Long getVersion() {
+      return version;
+    }
+
+    public Timestamp getUpdatedAt() {
+      return updatedAt;
+    }
+
+    public String getNote() {
+      return note;
+    }
+
+    public String getCreatedBy() {
+      return createdBy;
+    }
+
+    public Long getCreatedAt() {
+      return createdAt;
+    }
+
+    public String getUpdatedBy() {
+      return updatedBy;
+    }
+
+    public Boolean getDeleted() {
+      return deleted;
+    }
+
+    public String getSubscriptionId() {
+      return subscriptionId;
+    }
+
+    public Long getCreditRateVersion() {
+      return creditRateVersion;
+    }
+
+    public enum ConversionModel {
+      UNIT("unit"),
+
+      PACKAGE("package"),
+
+      /** An enum member indicating that ConversionModel was instantiated with an unknown value. */
+      _UNKNOWN(null);
+      private final String value;
+
+      ConversionModel(String value) {
+        this.value = value;
+      }
+
+      public String getValue() {
+        return value;
+      }
+
+      public static ConversionModel fromString(String value) {
+        if (value == null) return _UNKNOWN;
+        for (ConversionModel enumValue : ConversionModel.values()) {
+          if (enumValue.value != null && enumValue.value.equals(value)) {
+            return enumValue;
+          }
+        }
+        return _UNKNOWN;
+      }
+    }
+
+    public static ScheduledOverride fromJson(String json) {
+      return fromJson(JsonUtil.parse(json));
+    }
+
+    public static ScheduledOverride fromJson(java.util.Map<String, Object> map) {
+      return fromJson(JsonUtil.toJson(map));
+    }
+
+    public static ScheduledOverride fromJson(JsonObject jsonObj) {
+      ScheduledOverride obj = new ScheduledOverride();
+
+      obj.id = JsonUtil.getString(jsonObj, "id");
+
+      obj.meteredFeatureId = JsonUtil.getString(jsonObj, "metered_feature_id");
+
+      obj.creditUnitId = JsonUtil.getString(jsonObj, "credit_unit_id");
+
+      obj.unit = JsonUtil.getString(jsonObj, "unit");
+
+      obj.conversionModel =
+          ConversionModel.fromString(JsonUtil.getString(jsonObj, "conversion_model"));
+
+      obj.packageSize = JsonUtil.getBigDecimal(jsonObj, "package_size");
+
+      obj.creditCost = JsonUtil.getBigDecimal(jsonObj, "credit_cost");
+
+      obj.effectiveFrom = JsonUtil.getLong(jsonObj, "effective_from");
+
+      obj.version = JsonUtil.getLong(jsonObj, "version");
+
+      obj.updatedAt = JsonUtil.getTimestamp(jsonObj, "updated_at");
+
+      obj.note = JsonUtil.getString(jsonObj, "note");
+
+      obj.createdBy = JsonUtil.getString(jsonObj, "created_by");
+
+      obj.createdAt = JsonUtil.getLong(jsonObj, "created_at");
+
+      obj.updatedBy = JsonUtil.getString(jsonObj, "updated_by");
+
+      obj.deleted = JsonUtil.getBoolean(jsonObj, "deleted");
+
+      obj.subscriptionId = JsonUtil.getString(jsonObj, "subscription_id");
+
+      obj.creditRateVersion = JsonUtil.getLong(jsonObj, "credit_rate_version");
+
+      return obj;
+    }
+
+    @Override
+    public String toString() {
+      return "ScheduledOverride{"
+          + "id="
+          + id
+          + ", meteredFeatureId="
+          + meteredFeatureId
+          + ", creditUnitId="
+          + creditUnitId
+          + ", unit="
+          + unit
+          + ", conversionModel="
+          + conversionModel
+          + ", packageSize="
+          + packageSize
+          + ", creditCost="
+          + creditCost
+          + ", effectiveFrom="
+          + effectiveFrom
+          + ", version="
+          + version
+          + ", updatedAt="
+          + updatedAt
+          + ", note="
+          + note
+          + ", createdBy="
+          + createdBy
+          + ", createdAt="
+          + createdAt
+          + ", updatedBy="
+          + updatedBy
+          + ", deleted="
+          + deleted
+          + ", subscriptionId="
+          + subscriptionId
+          + ", creditRateVersion="
+          + creditRateVersion
+          + "}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (this == o) return true;
+      if (o == null || getClass() != o.getClass()) return false;
+
+      ScheduledOverride that = (ScheduledOverride) o;
+      return java.util.Objects.equals(id, that.id)
+          && java.util.Objects.equals(meteredFeatureId, that.meteredFeatureId)
+          && java.util.Objects.equals(creditUnitId, that.creditUnitId)
+          && java.util.Objects.equals(unit, that.unit)
+          && java.util.Objects.equals(conversionModel, that.conversionModel)
+          && java.util.Objects.equals(packageSize, that.packageSize)
+          && java.util.Objects.equals(creditCost, that.creditCost)
+          && java.util.Objects.equals(effectiveFrom, that.effectiveFrom)
+          && java.util.Objects.equals(version, that.version)
+          && java.util.Objects.equals(updatedAt, that.updatedAt)
+          && java.util.Objects.equals(note, that.note)
+          && java.util.Objects.equals(createdBy, that.createdBy)
+          && java.util.Objects.equals(createdAt, that.createdAt)
+          && java.util.Objects.equals(updatedBy, that.updatedBy)
+          && java.util.Objects.equals(deleted, that.deleted)
+          && java.util.Objects.equals(subscriptionId, that.subscriptionId)
+          && java.util.Objects.equals(creditRateVersion, that.creditRateVersion);
+    }
+
+    @Override
+    public int hashCode() {
+
+      return java.util.Objects.hash(
+          id,
+          meteredFeatureId,
+          creditUnitId,
+          unit,
+          conversionModel,
+          packageSize,
+          creditCost,
+          effectiveFrom,
+          version,
+          updatedAt,
+          note,
+          createdBy,
+          createdAt,
+          updatedBy,
+          deleted,
+          subscriptionId,
+          creditRateVersion);
+    }
   }
 }

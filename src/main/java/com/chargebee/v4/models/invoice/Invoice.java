@@ -16,6 +16,7 @@ import java.util.List;
 
 public class Invoice {
 
+  private String brandId;
   private String id;
   private String customerId;
   private String paymentOwner;
@@ -65,7 +66,6 @@ public class Invoice {
   private String vatNumberPrefix;
   private Channel channel;
   private String businessEntityId;
-  private String brandId;
   private List<ExchangeRates> exchangeRates;
   private List<LineItems> lineItems;
   private List<LineItemTiers> lineItemTiers;
@@ -91,6 +91,10 @@ public class Invoice {
   private SiteDetailsAtCreation siteDetailsAtCreation;
 
   private java.util.Map<String, String> customFields = new java.util.HashMap<>();
+
+  public String getBrandId() {
+    return brandId;
+  }
 
   public String getId() {
     return id;
@@ -286,10 +290,6 @@ public class Invoice {
 
   public String getBusinessEntityId() {
     return businessEntityId;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public List<ExchangeRates> getExchangeRates() {
@@ -595,6 +595,8 @@ public class Invoice {
 
     java.util.Set<String> knownFields = new java.util.HashSet<>();
 
+    knownFields.add("brand_id");
+
     knownFields.add("id");
 
     knownFields.add("customer_id");
@@ -693,8 +695,6 @@ public class Invoice {
 
     knownFields.add("business_entity_id");
 
-    knownFields.add("brand_id");
-
     knownFields.add("exchange_rates");
 
     knownFields.add("line_items");
@@ -740,6 +740,8 @@ public class Invoice {
     knownFields.add("einvoice");
 
     knownFields.add("site_details_at_creation");
+
+    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
 
     obj.id = JsonUtil.getString(jsonObj, "id");
 
@@ -839,8 +841,6 @@ public class Invoice {
     obj.channel = Channel.fromString(JsonUtil.getString(jsonObj, "channel"));
 
     obj.businessEntityId = JsonUtil.getString(jsonObj, "business_entity_id");
-
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
 
     obj.exchangeRates =
         JsonUtil.mapArray(
@@ -944,7 +944,9 @@ public class Invoice {
   @Override
   public String toString() {
     return "Invoice{"
-        + "id="
+        + "brandId="
+        + brandId
+        + ", id="
         + id
         + ", customerId="
         + customerId
@@ -1042,8 +1044,6 @@ public class Invoice {
         + channel
         + ", businessEntityId="
         + businessEntityId
-        + ", brandId="
-        + brandId
         + ", exchangeRates="
         + exchangeRates
         + ", lineItems="
@@ -1101,7 +1101,8 @@ public class Invoice {
     if (o == null || getClass() != o.getClass()) return false;
 
     Invoice that = (Invoice) o;
-    return java.util.Objects.equals(id, that.id)
+    return java.util.Objects.equals(brandId, that.brandId)
+        && java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(customerId, that.customerId)
         && java.util.Objects.equals(paymentOwner, that.paymentOwner)
         && java.util.Objects.equals(subscriptionId, that.subscriptionId)
@@ -1150,7 +1151,6 @@ public class Invoice {
         && java.util.Objects.equals(vatNumberPrefix, that.vatNumberPrefix)
         && java.util.Objects.equals(channel, that.channel)
         && java.util.Objects.equals(businessEntityId, that.businessEntityId)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(exchangeRates, that.exchangeRates)
         && java.util.Objects.equals(lineItems, that.lineItems)
         && java.util.Objects.equals(lineItemTiers, that.lineItemTiers)
@@ -1181,6 +1181,7 @@ public class Invoice {
   public int hashCode() {
 
     return java.util.Objects.hash(
+        brandId,
         id,
         customerId,
         paymentOwner,
@@ -1230,7 +1231,6 @@ public class Invoice {
         vatNumberPrefix,
         channel,
         businessEntityId,
-        brandId,
         exchangeRates,
         lineItems,
         lineItemTiers,
