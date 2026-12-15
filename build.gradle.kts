@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.chargebee"
-version = "4.22.0"
+version = "4.23.0"
 description = "Java client library for ChargeBee"
 
 // Project metadata

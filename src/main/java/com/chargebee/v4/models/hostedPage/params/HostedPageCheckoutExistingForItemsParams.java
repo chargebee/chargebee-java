@@ -7,6 +7,7 @@
 package com.chargebee.v4.models.hostedPage.params;
 
 import com.chargebee.v4.internal.Recommended;
+import com.chargebee.v4.internal.JsonUtil;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -55,6 +56,8 @@ public final class HostedPageCheckoutExistingForItemsParams {
   private final String passThruContent;
 
   private final Boolean showBillingFrequencySelector;
+
+  private final java.util.Map<String, Object> checkoutControls;
 
   private final Boolean allowOfflinePaymentMethods;
 
@@ -118,6 +121,8 @@ public final class HostedPageCheckoutExistingForItemsParams {
     this.passThruContent = builder.passThruContent;
 
     this.showBillingFrequencySelector = builder.showBillingFrequencySelector;
+
+    this.checkoutControls = builder.checkoutControls;
 
     this.allowOfflinePaymentMethods = builder.allowOfflinePaymentMethods;
 
@@ -218,6 +223,10 @@ public final class HostedPageCheckoutExistingForItemsParams {
 
   public Boolean getShowBillingFrequencySelector() {
     return showBillingFrequencySelector;
+  }
+
+  public java.util.Map<String, Object> getCheckoutControls() {
+    return checkoutControls;
   }
 
   public Boolean getAllowOfflinePaymentMethods() {
@@ -362,6 +371,11 @@ public final class HostedPageCheckoutExistingForItemsParams {
     if (this.showBillingFrequencySelector != null) {
 
       formData.put("show_billing_frequency_selector", this.showBillingFrequencySelector);
+    }
+
+    if (this.checkoutControls != null) {
+
+      formData.put("checkout_controls", JsonUtil.toJson(this.checkoutControls));
     }
 
     if (this.allowOfflinePaymentMethods != null) {
@@ -535,6 +549,8 @@ public final class HostedPageCheckoutExistingForItemsParams {
 
     private Boolean showBillingFrequencySelector;
 
+    private java.util.Map<String, Object> checkoutControls;
+
     private Boolean allowOfflinePaymentMethods;
 
     private SubscriptionParams subscription;
@@ -655,6 +671,12 @@ public final class HostedPageCheckoutExistingForItemsParams {
 
     public HostedPageCheckoutExistingForItemsBuilder showBillingFrequencySelector(Boolean value) {
       this.showBillingFrequencySelector = value;
+      return this;
+    }
+
+    public HostedPageCheckoutExistingForItemsBuilder checkoutControls(
+        java.util.Map<String, Object> value) {
+      this.checkoutControls = value;
       return this;
     }
 

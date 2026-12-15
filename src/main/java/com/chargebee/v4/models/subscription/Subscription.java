@@ -15,6 +15,7 @@ import java.util.List;
 
 public class Subscription {
 
+  private String brandId;
   private String id;
   private String currencyCode;
   private Integer billingPeriod;
@@ -74,7 +75,6 @@ public class Subscription {
   private Boolean autoCloseInvoices;
   private String businessEntityId;
   private Boolean decommissioned;
-  private String brandId;
   private List<SubscriptionItems> subscriptionItems;
   private List<ItemTiers> itemTiers;
   private List<ChargedItems> chargedItems;
@@ -97,6 +97,10 @@ public class Subscription {
   private Long planUnitPrice;
 
   private java.util.Map<String, String> customFields = new java.util.HashMap<>();
+
+  public String getBrandId() {
+    return brandId;
+  }
 
   public String getId() {
     return id;
@@ -334,10 +338,6 @@ public class Subscription {
 
   public Boolean getDecommissioned() {
     return decommissioned;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public List<SubscriptionItems> getSubscriptionItems() {
@@ -735,6 +735,8 @@ public class Subscription {
 
     java.util.Set<String> knownFields = new java.util.HashSet<>();
 
+    knownFields.add("brand_id");
+
     knownFields.add("id");
 
     knownFields.add("currency_code");
@@ -853,8 +855,6 @@ public class Subscription {
 
     knownFields.add("decommissioned");
 
-    knownFields.add("brand_id");
-
     knownFields.add("subscription_items");
 
     knownFields.add("item_tiers");
@@ -894,6 +894,8 @@ public class Subscription {
     knownFields.add("plan_id");
 
     knownFields.add("plan_unit_price");
+
+    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
 
     obj.id = JsonUtil.getString(jsonObj, "id");
 
@@ -1021,8 +1023,6 @@ public class Subscription {
 
     obj.decommissioned = JsonUtil.getBoolean(jsonObj, "decommissioned");
 
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
-
     obj.subscriptionItems =
         JsonUtil.mapArray(
             JsonUtil.getJsonArray(jsonObj, "subscription_items"), SubscriptionItems::fromJson);
@@ -1093,7 +1093,9 @@ public class Subscription {
   @Override
   public String toString() {
     return "Subscription{"
-        + "id="
+        + "brandId="
+        + brandId
+        + ", id="
         + id
         + ", currencyCode="
         + currencyCode
@@ -1211,8 +1213,6 @@ public class Subscription {
         + businessEntityId
         + ", decommissioned="
         + decommissioned
-        + ", brandId="
-        + brandId
         + ", subscriptionItems="
         + subscriptionItems
         + ", itemTiers="
@@ -1264,7 +1264,8 @@ public class Subscription {
     if (o == null || getClass() != o.getClass()) return false;
 
     Subscription that = (Subscription) o;
-    return java.util.Objects.equals(id, that.id)
+    return java.util.Objects.equals(brandId, that.brandId)
+        && java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(currencyCode, that.currencyCode)
         && java.util.Objects.equals(billingPeriod, that.billingPeriod)
         && java.util.Objects.equals(billingPeriodUnit, that.billingPeriodUnit)
@@ -1324,7 +1325,6 @@ public class Subscription {
         && java.util.Objects.equals(autoCloseInvoices, that.autoCloseInvoices)
         && java.util.Objects.equals(businessEntityId, that.businessEntityId)
         && java.util.Objects.equals(decommissioned, that.decommissioned)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(subscriptionItems, that.subscriptionItems)
         && java.util.Objects.equals(itemTiers, that.itemTiers)
         && java.util.Objects.equals(chargedItems, that.chargedItems)
@@ -1352,6 +1352,7 @@ public class Subscription {
   public int hashCode() {
 
     return java.util.Objects.hash(
+        brandId,
         id,
         currencyCode,
         billingPeriod,
@@ -1411,7 +1412,6 @@ public class Subscription {
         autoCloseInvoices,
         businessEntityId,
         decommissioned,
-        brandId,
         subscriptionItems,
         itemTiers,
         chargedItems,

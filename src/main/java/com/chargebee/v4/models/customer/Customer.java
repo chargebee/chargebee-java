@@ -15,6 +15,7 @@ import java.util.List;
 
 public class Customer {
 
+  private String brandId;
   private String id;
   private String firstName;
   private String lastName;
@@ -71,7 +72,6 @@ public class Customer {
   private String vatNumberPrefix;
   private String entityIdentifierScheme;
   private String entityIdentifierStandard;
-  private String brandId;
   private BillingAddress billingAddress;
   private List<ReferralUrls> referralUrls;
   private List<Contacts> contacts;
@@ -86,6 +86,10 @@ public class Customer {
   private java.util.Map<String, String> customFields = new java.util.HashMap<>();
 
   private java.util.Map<String, Object> consentFields = new java.util.HashMap<>();
+
+  public String getBrandId() {
+    return brandId;
+  }
 
   public String getId() {
     return id;
@@ -310,10 +314,6 @@ public class Customer {
 
   public String getEntityIdentifierStandard() {
     return entityIdentifierStandard;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public BillingAddress getBillingAddress() {
@@ -911,6 +911,8 @@ public class Customer {
 
     java.util.Set<String> knownFields = new java.util.HashSet<>();
 
+    knownFields.add("brand_id");
+
     knownFields.add("id");
 
     knownFields.add("first_name");
@@ -1023,8 +1025,6 @@ public class Customer {
 
     knownFields.add("entity_identifier_standard");
 
-    knownFields.add("brand_id");
-
     knownFields.add("billing_address");
 
     knownFields.add("referral_urls");
@@ -1044,6 +1044,8 @@ public class Customer {
     knownFields.add("parent_account_access");
 
     knownFields.add("child_account_access");
+
+    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
 
     obj.id = JsonUtil.getString(jsonObj, "id");
 
@@ -1172,8 +1174,6 @@ public class Customer {
 
     obj.entityIdentifierStandard = JsonUtil.getString(jsonObj, "entity_identifier_standard");
 
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
-
     JsonObject __billingAddressObj = JsonUtil.getJsonObject(jsonObj, "billing_address");
     if (__billingAddressObj != null) {
       obj.billingAddress = BillingAddress.fromJson(__billingAddressObj);
@@ -1226,7 +1226,9 @@ public class Customer {
   @Override
   public String toString() {
     return "Customer{"
-        + "id="
+        + "brandId="
+        + brandId
+        + ", id="
         + id
         + ", firstName="
         + firstName
@@ -1338,8 +1340,6 @@ public class Customer {
         + entityIdentifierScheme
         + ", entityIdentifierStandard="
         + entityIdentifierStandard
-        + ", brandId="
-        + brandId
         + ", billingAddress="
         + billingAddress
         + ", referralUrls="
@@ -1373,7 +1373,8 @@ public class Customer {
     if (o == null || getClass() != o.getClass()) return false;
 
     Customer that = (Customer) o;
-    return java.util.Objects.equals(id, that.id)
+    return java.util.Objects.equals(brandId, that.brandId)
+        && java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(firstName, that.firstName)
         && java.util.Objects.equals(lastName, that.lastName)
         && java.util.Objects.equals(email, that.email)
@@ -1430,7 +1431,6 @@ public class Customer {
         && java.util.Objects.equals(vatNumberPrefix, that.vatNumberPrefix)
         && java.util.Objects.equals(entityIdentifierScheme, that.entityIdentifierScheme)
         && java.util.Objects.equals(entityIdentifierStandard, that.entityIdentifierStandard)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(billingAddress, that.billingAddress)
         && java.util.Objects.equals(referralUrls, that.referralUrls)
         && java.util.Objects.equals(contacts, that.contacts)
@@ -1449,6 +1449,7 @@ public class Customer {
   public int hashCode() {
 
     return java.util.Objects.hash(
+        brandId,
         id,
         firstName,
         lastName,
@@ -1505,7 +1506,6 @@ public class Customer {
         vatNumberPrefix,
         entityIdentifierScheme,
         entityIdentifierStandard,
-        brandId,
         billingAddress,
         referralUrls,
         contacts,

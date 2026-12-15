@@ -25,6 +25,9 @@ public class CpqQuoteSignature {
   private String providerDocumentId;
   private Timestamp createdAt;
   private Timestamp modifiedAt;
+  private String quoteId;
+  private Integer quoteVersion;
+  private String customerId;
 
   public String getId() {
     return id;
@@ -72,6 +75,18 @@ public class CpqQuoteSignature {
 
   public Timestamp getModifiedAt() {
     return modifiedAt;
+  }
+
+  public String getQuoteId() {
+    return quoteId;
+  }
+
+  public Integer getQuoteVersion() {
+    return quoteVersion;
+  }
+
+  public String getCustomerId() {
+    return customerId;
   }
 
   public enum Status {
@@ -208,6 +223,12 @@ public class CpqQuoteSignature {
 
     obj.modifiedAt = JsonUtil.getTimestamp(jsonObj, "modified_at");
 
+    obj.quoteId = JsonUtil.getString(jsonObj, "quote_id");
+
+    obj.quoteVersion = JsonUtil.getInteger(jsonObj, "quote_version");
+
+    obj.customerId = JsonUtil.getString(jsonObj, "customer_id");
+
     return obj;
   }
 
@@ -238,6 +259,12 @@ public class CpqQuoteSignature {
         + createdAt
         + ", modifiedAt="
         + modifiedAt
+        + ", quoteId="
+        + quoteId
+        + ", quoteVersion="
+        + quoteVersion
+        + ", customerId="
+        + customerId
         + "}";
   }
 
@@ -258,7 +285,10 @@ public class CpqQuoteSignature {
         && java.util.Objects.equals(providerRequestId, that.providerRequestId)
         && java.util.Objects.equals(providerDocumentId, that.providerDocumentId)
         && java.util.Objects.equals(createdAt, that.createdAt)
-        && java.util.Objects.equals(modifiedAt, that.modifiedAt);
+        && java.util.Objects.equals(modifiedAt, that.modifiedAt)
+        && java.util.Objects.equals(quoteId, that.quoteId)
+        && java.util.Objects.equals(quoteVersion, that.quoteVersion)
+        && java.util.Objects.equals(customerId, that.customerId);
   }
 
   @Override
@@ -276,6 +306,9 @@ public class CpqQuoteSignature {
         providerRequestId,
         providerDocumentId,
         createdAt,
-        modifiedAt);
+        modifiedAt,
+        quoteId,
+        quoteVersion,
+        customerId);
   }
 }

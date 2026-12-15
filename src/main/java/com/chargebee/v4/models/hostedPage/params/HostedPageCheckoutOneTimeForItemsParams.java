@@ -7,6 +7,7 @@
 package com.chargebee.v4.models.hostedPage.params;
 
 import com.chargebee.v4.internal.Recommended;
+import com.chargebee.v4.internal.JsonUtil;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -37,6 +38,8 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
   private final String passThruContent;
 
   private final Boolean allowOfflinePaymentMethods;
+
+  private final java.util.Map<String, Object> checkoutControls;
 
   private final CustomerParams customer;
 
@@ -82,6 +85,8 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
     this.passThruContent = builder.passThruContent;
 
     this.allowOfflinePaymentMethods = builder.allowOfflinePaymentMethods;
+
+    this.checkoutControls = builder.checkoutControls;
 
     this.customer = builder.customer;
 
@@ -146,6 +151,10 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
   public Boolean getAllowOfflinePaymentMethods() {
     return allowOfflinePaymentMethods;
+  }
+
+  public java.util.Map<String, Object> getCheckoutControls() {
+    return checkoutControls;
   }
 
   public CustomerParams getCustomer() {
@@ -245,6 +254,11 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
     if (this.allowOfflinePaymentMethods != null) {
 
       formData.put("allow_offline_payment_methods", this.allowOfflinePaymentMethods);
+    }
+
+    if (this.checkoutControls != null) {
+
+      formData.put("checkout_controls", JsonUtil.toJson(this.checkoutControls));
     }
 
     if (this.customer != null) {
@@ -405,6 +419,8 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
     private Boolean allowOfflinePaymentMethods;
 
+    private java.util.Map<String, Object> checkoutControls;
+
     private CustomerParams customer;
 
     private InvoiceParams invoice;
@@ -480,6 +496,12 @@ public final class HostedPageCheckoutOneTimeForItemsParams {
 
     public HostedPageCheckoutOneTimeForItemsBuilder allowOfflinePaymentMethods(Boolean value) {
       this.allowOfflinePaymentMethods = value;
+      return this;
+    }
+
+    public HostedPageCheckoutOneTimeForItemsBuilder checkoutControls(
+        java.util.Map<String, Object> value) {
+      this.checkoutControls = value;
       return this;
     }
 

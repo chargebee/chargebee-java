@@ -20,6 +20,8 @@ import com.chargebee.v4.services.LedgerAccountBalanceService;
 
 import com.chargebee.v4.services.QuoteService;
 
+import com.chargebee.v4.services.MeterConfigurationService;
+
 import com.chargebee.v4.services.EstimateService;
 
 import com.chargebee.v4.services.PaymentSourceService;
@@ -152,6 +154,8 @@ import com.chargebee.v4.services.MeterService;
 
 import com.chargebee.v4.services.EntitlementService;
 
+import com.chargebee.v4.services.CreditRateOverrideService;
+
 import com.chargebee.v4.services.LedgerOperationService;
 
 import com.chargebee.v4.services.PaymentScheduleService;
@@ -163,6 +167,8 @@ import com.chargebee.v4.services.AlertStatusService;
 import com.chargebee.v4.services.SubscriptionSettingService;
 
 import com.chargebee.v4.services.PaymentIntentService;
+
+import com.chargebee.v4.services.LedgerEntryService;
 
 import com.chargebee.v4.services.AttachedItemService;
 
@@ -297,6 +303,13 @@ public interface ClientMethods {
    * @return QuoteService instance for fluent API access
    */
   QuoteService quotes();
+
+  /**
+   * Access meter_configuration-related operations.
+   *
+   * @return MeterConfigurationService instance for fluent API access
+   */
+  MeterConfigurationService meterConfigurations();
 
   /**
    * Access estimate-related operations.
@@ -761,6 +774,13 @@ public interface ClientMethods {
   EntitlementService entitlements();
 
   /**
+   * Access credit_rate_override-related operations.
+   *
+   * @return CreditRateOverrideService instance for fluent API access
+   */
+  CreditRateOverrideService creditRateOverrides();
+
+  /**
    * Access ledger_operation-related operations.
    *
    * @return LedgerOperationService instance for fluent API access
@@ -801,6 +821,13 @@ public interface ClientMethods {
    * @return PaymentIntentService instance for fluent API access
    */
   PaymentIntentService paymentIntents();
+
+  /**
+   * Access ledger_entry-related operations.
+   *
+   * @return LedgerEntryService instance for fluent API access
+   */
+  LedgerEntryService ledgerEntries();
 
   /**
    * Access attached_item-related operations.

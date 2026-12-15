@@ -173,6 +173,10 @@ public final class ListLedgerOperationsParams {
       public SortDirection created_at() {
         return new SortDirection(fieldName, "created_at", builder);
       }
+
+      public SortDirection sequence_number() {
+        return new SortDirection(fieldName, "sequence_number", builder);
+      }
     }
 
     public static final class SortDirection {
@@ -289,6 +293,8 @@ public final class ListLedgerOperationsParams {
   public enum SortByAsc {
     CREATED_AT("created_at"),
 
+    SEQUENCE_NUMBER("sequence_number"),
+
     /** An enum member indicating that SortByAsc was instantiated with an unknown value. */
     _UNKNOWN(null);
     private final String value;
@@ -314,6 +320,8 @@ public final class ListLedgerOperationsParams {
 
   public enum SortByDesc {
     CREATED_AT("created_at"),
+
+    SEQUENCE_NUMBER("sequence_number"),
 
     /** An enum member indicating that SortByDesc was instantiated with an unknown value. */
     _UNKNOWN(null);

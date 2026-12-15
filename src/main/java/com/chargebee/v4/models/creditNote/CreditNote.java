@@ -16,6 +16,7 @@ import java.util.List;
 
 public class CreditNote {
 
+  private String brandId;
   private String id;
   private String customerId;
   private String subscriptionId;
@@ -51,7 +52,6 @@ public class CreditNote {
   private String createReasonCode;
   private String vatNumberPrefix;
   private String businessEntityId;
-  private String brandId;
   private List<LineItems> lineItems;
   private List<LineItemTiers> lineItemTiers;
   private List<LineItemDiscounts> lineItemDiscounts;
@@ -69,6 +69,10 @@ public class CreditNote {
   private SiteDetailsAtCreation siteDetailsAtCreation;
 
   private java.util.Map<String, String> customFields = new java.util.HashMap<>();
+
+  public String getBrandId() {
+    return brandId;
+  }
 
   public String getId() {
     return id;
@@ -208,10 +212,6 @@ public class CreditNote {
 
   public String getBusinessEntityId() {
     return businessEntityId;
-  }
-
-  public String getBrandId() {
-    return brandId;
   }
 
   public List<LineItems> getLineItems() {
@@ -475,6 +475,8 @@ public class CreditNote {
 
     java.util.Set<String> knownFields = new java.util.HashSet<>();
 
+    knownFields.add("brand_id");
+
     knownFields.add("id");
 
     knownFields.add("customer_id");
@@ -545,8 +547,6 @@ public class CreditNote {
 
     knownFields.add("business_entity_id");
 
-    knownFields.add("brand_id");
-
     knownFields.add("line_items");
 
     knownFields.add("line_item_tiers");
@@ -576,6 +576,8 @@ public class CreditNote {
     knownFields.add("einvoice");
 
     knownFields.add("site_details_at_creation");
+
+    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
 
     obj.id = JsonUtil.getString(jsonObj, "id");
 
@@ -650,8 +652,6 @@ public class CreditNote {
 
     obj.businessEntityId = JsonUtil.getString(jsonObj, "business_entity_id");
 
-    obj.brandId = JsonUtil.getString(jsonObj, "brand_id");
-
     obj.lineItems =
         JsonUtil.mapArray(JsonUtil.getJsonArray(jsonObj, "line_items"), LineItems::fromJson);
 
@@ -721,7 +721,9 @@ public class CreditNote {
   @Override
   public String toString() {
     return "CreditNote{"
-        + "id="
+        + "brandId="
+        + brandId
+        + ", id="
         + id
         + ", customerId="
         + customerId
@@ -791,8 +793,6 @@ public class CreditNote {
         + vatNumberPrefix
         + ", businessEntityId="
         + businessEntityId
-        + ", brandId="
-        + brandId
         + ", lineItems="
         + lineItems
         + ", lineItemTiers="
@@ -834,7 +834,8 @@ public class CreditNote {
     if (o == null || getClass() != o.getClass()) return false;
 
     CreditNote that = (CreditNote) o;
-    return java.util.Objects.equals(id, that.id)
+    return java.util.Objects.equals(brandId, that.brandId)
+        && java.util.Objects.equals(id, that.id)
         && java.util.Objects.equals(customerId, that.customerId)
         && java.util.Objects.equals(subscriptionId, that.subscriptionId)
         && java.util.Objects.equals(referenceInvoiceId, that.referenceInvoiceId)
@@ -869,7 +870,6 @@ public class CreditNote {
         && java.util.Objects.equals(createReasonCode, that.createReasonCode)
         && java.util.Objects.equals(vatNumberPrefix, that.vatNumberPrefix)
         && java.util.Objects.equals(businessEntityId, that.businessEntityId)
-        && java.util.Objects.equals(brandId, that.brandId)
         && java.util.Objects.equals(lineItems, that.lineItems)
         && java.util.Objects.equals(lineItemTiers, that.lineItemTiers)
         && java.util.Objects.equals(lineItemDiscounts, that.lineItemDiscounts)
@@ -892,6 +892,7 @@ public class CreditNote {
   public int hashCode() {
 
     return java.util.Objects.hash(
+        brandId,
         id,
         customerId,
         subscriptionId,
@@ -927,7 +928,6 @@ public class CreditNote {
         createReasonCode,
         vatNumberPrefix,
         businessEntityId,
-        brandId,
         lineItems,
         lineItemTiers,
         lineItemDiscounts,

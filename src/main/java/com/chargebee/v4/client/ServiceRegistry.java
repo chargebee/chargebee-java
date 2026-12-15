@@ -20,6 +20,8 @@ import com.chargebee.v4.services.LedgerAccountBalanceService;
 
 import com.chargebee.v4.services.QuoteService;
 
+import com.chargebee.v4.services.MeterConfigurationService;
+
 import com.chargebee.v4.services.EstimateService;
 
 import com.chargebee.v4.services.PaymentSourceService;
@@ -152,6 +154,8 @@ import com.chargebee.v4.services.MeterService;
 
 import com.chargebee.v4.services.EntitlementService;
 
+import com.chargebee.v4.services.CreditRateOverrideService;
+
 import com.chargebee.v4.services.LedgerOperationService;
 
 import com.chargebee.v4.services.PaymentScheduleService;
@@ -163,6 +167,8 @@ import com.chargebee.v4.services.AlertStatusService;
 import com.chargebee.v4.services.SubscriptionSettingService;
 
 import com.chargebee.v4.services.PaymentIntentService;
+
+import com.chargebee.v4.services.LedgerEntryService;
 
 import com.chargebee.v4.services.AttachedItemService;
 
@@ -248,6 +254,8 @@ final class ServiceRegistry {
   private volatile LedgerAccountBalanceService ledgerAccountBalanceService;
 
   private volatile QuoteService quoteService;
+
+  private volatile MeterConfigurationService meterConfigurationService;
 
   private volatile EstimateService estimateService;
 
@@ -381,6 +389,8 @@ final class ServiceRegistry {
 
   private volatile EntitlementService entitlementService;
 
+  private volatile CreditRateOverrideService creditRateOverrideService;
+
   private volatile LedgerOperationService ledgerOperationService;
 
   private volatile PaymentScheduleService paymentScheduleService;
@@ -392,6 +402,8 @@ final class ServiceRegistry {
   private volatile SubscriptionSettingService subscriptionSettingService;
 
   private volatile PaymentIntentService paymentIntentService;
+
+  private volatile LedgerEntryService ledgerEntryService;
 
   private volatile AttachedItemService attachedItemService;
 
@@ -603,6 +615,21 @@ final class ServiceRegistry {
       }
     }
     return quoteService;
+  }
+
+  /**
+   * Get or create the MeterConfigurationService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  MeterConfigurationService meterConfigurations() {
+    if (meterConfigurationService == null) {
+      synchronized (this) {
+        if (meterConfigurationService == null) {
+          meterConfigurationService = new MeterConfigurationService(client);
+        }
+      }
+    }
+    return meterConfigurationService;
   }
 
   /**
@@ -1596,6 +1623,21 @@ final class ServiceRegistry {
   }
 
   /**
+   * Get or create the CreditRateOverrideService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  CreditRateOverrideService creditRateOverrides() {
+    if (creditRateOverrideService == null) {
+      synchronized (this) {
+        if (creditRateOverrideService == null) {
+          creditRateOverrideService = new CreditRateOverrideService(client);
+        }
+      }
+    }
+    return creditRateOverrideService;
+  }
+
+  /**
    * Get or create the LedgerOperationService instance. Thread-safe lazy initialization using
    * double-checked locking.
    */
@@ -1683,6 +1725,21 @@ final class ServiceRegistry {
       }
     }
     return paymentIntentService;
+  }
+
+  /**
+   * Get or create the LedgerEntryService instance. Thread-safe lazy initialization using
+   * double-checked locking.
+   */
+  LedgerEntryService ledgerEntries() {
+    if (ledgerEntryService == null) {
+      synchronized (this) {
+        if (ledgerEntryService == null) {
+          ledgerEntryService = new LedgerEntryService(client);
+        }
+      }
+    }
+    return ledgerEntryService;
   }
 
   /**

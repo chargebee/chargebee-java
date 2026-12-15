@@ -130,6 +130,28 @@ public final class PreferenceDefinitionListDefinitionsParams {
 
     TRIAL_END_ACTIONS("trial_end_actions"),
 
+    FLEXIBLE_MONTHLY_RECURRING_REVENUE("flexible_monthly_recurring_revenue"),
+
+    PAUSE_SUBSCRIPTION("pause_subscription"),
+
+    SUB_CANCELATION("sub_cancelation"),
+
+    GIFT_SUBSCRIPTION("gift_subscription"),
+
+    ACCOUNT_HIERARCHY("account_hierarchy"),
+
+    BILLING_COUPON_PREFERENCES("billing_coupon_preferences"),
+
+    PRICE_OVERRIDE("price_override"),
+
+    CONTRACT_TERMS("contract_terms"),
+
+    CONSOLIDATED_INVOICING("consolidated_invoicing"),
+
+    ADVANCED_INVOICES("advanced_invoices"),
+
+    AUTO_ADJUST_LOW_AMOUNT_DUE_INVOICES("auto_adjust_low_amount_due_invoices"),
+
     /** An enum member indicating that PreferenceGroupIs was instantiated with an unknown value. */
     _UNKNOWN(null);
     private final String value;
@@ -164,6 +186,28 @@ public final class PreferenceDefinitionListDefinitionsParams {
 
     TRIAL_END_ACTIONS("trial_end_actions"),
 
+    FLEXIBLE_MONTHLY_RECURRING_REVENUE("flexible_monthly_recurring_revenue"),
+
+    PAUSE_SUBSCRIPTION("pause_subscription"),
+
+    SUB_CANCELATION("sub_cancelation"),
+
+    GIFT_SUBSCRIPTION("gift_subscription"),
+
+    ACCOUNT_HIERARCHY("account_hierarchy"),
+
+    BILLING_COUPON_PREFERENCES("billing_coupon_preferences"),
+
+    PRICE_OVERRIDE("price_override"),
+
+    CONTRACT_TERMS("contract_terms"),
+
+    CONSOLIDATED_INVOICING("consolidated_invoicing"),
+
+    ADVANCED_INVOICES("advanced_invoices"),
+
+    AUTO_ADJUST_LOW_AMOUNT_DUE_INVOICES("auto_adjust_low_amount_due_invoices"),
+
     /** An enum member indicating that PreferenceGroupIn was instantiated with an unknown value. */
     _UNKNOWN(null);
     private final String value;
@@ -197,6 +241,28 @@ public final class PreferenceDefinitionListDefinitionsParams {
     SUBSCRIPTION_REACTIVATION("subscription_reactivation"),
 
     TRIAL_END_ACTIONS("trial_end_actions"),
+
+    FLEXIBLE_MONTHLY_RECURRING_REVENUE("flexible_monthly_recurring_revenue"),
+
+    PAUSE_SUBSCRIPTION("pause_subscription"),
+
+    SUB_CANCELATION("sub_cancelation"),
+
+    GIFT_SUBSCRIPTION("gift_subscription"),
+
+    ACCOUNT_HIERARCHY("account_hierarchy"),
+
+    BILLING_COUPON_PREFERENCES("billing_coupon_preferences"),
+
+    PRICE_OVERRIDE("price_override"),
+
+    CONTRACT_TERMS("contract_terms"),
+
+    CONSOLIDATED_INVOICING("consolidated_invoicing"),
+
+    ADVANCED_INVOICES("advanced_invoices"),
+
+    AUTO_ADJUST_LOW_AMOUNT_DUE_INVOICES("auto_adjust_low_amount_due_invoices"),
 
     /** An enum member indicating that PreferenceGroup was instantiated with an unknown value. */
     _UNKNOWN(null);
