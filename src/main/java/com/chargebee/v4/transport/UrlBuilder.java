@@ -105,6 +105,21 @@ public final class UrlBuilder {
     
     
     /**
+     * Percent-encode a value for use as a single URL path segment.
+     *
+     * <p>Unlike {@link #urlEncode(String)}, a space becomes {@code %20} and not {@code +},
+     * because {@code +} is a literal plus sign in a URL path. Letters, digits,
+     * {@code -}, {@code _}, {@code .} and {@code *} are not changed. All other characters,
+     * which include {@code %}, {@code /}, {@code ?} and {@code #}, are percent-encoded as UTF-8.
+     *
+     * @param value the raw path segment value
+     * @return percent-encoded path segment
+     */
+    public static String encodePathSegment(String value) {
+        return urlEncode(value).replace("+", "%20");
+    }
+
+    /**
      * URL-encode a string value.
      * 
      * @param value the value to encode
