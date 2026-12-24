@@ -176,12 +176,15 @@ public abstract class BaseService<T extends BaseService<T>> {
 
     /**
      * Build path with path parameters replaced.
+     *
+     * <p>The parameter value is percent-encoded as a URL path segment. Pass the raw
+     * resource ID. Do not encode it before the call, or it will be encoded two times.
      */
     protected String buildPathWithParams(String pathTemplate, String paramName, String paramValue) {
         if (paramValue == null) {
             throw new IllegalArgumentException("Path parameter '" + paramName + "' cannot be null");
         }
-        return pathTemplate.replace("{" + paramName + "}", paramValue);
+        return pathTemplate.replace("{" + paramName + "}", UrlBuilder.encodePathSegment(paramValue));
     }
     
     /**

@@ -597,5 +597,19 @@ class UrlBuilderTest {
             assertEquals("https://api.example.com/api/v1/customers", fullUrl);
         }
     }
+
+    @Test
+    void encodePathSegmentEncodesUnsafeCharacters() {
+        assertEquals("20%25OFF", UrlBuilder.encodePathSegment("20%OFF"));
+        assertEquals("a%20b", UrlBuilder.encodePathSegment("a b"));
+        assertEquals("a%2Bb", UrlBuilder.encodePathSegment("a+b"));
+        assertEquals("a%2Fb", UrlBuilder.encodePathSegment("a/b"));
+        assertEquals("caf%C3%A9", UrlBuilder.encodePathSegment("caf\u00e9"));
+    }
+
+    @Test
+    void encodePathSegmentKeepsSafeCharacters() {
+        assertEquals("Abc-123_x.y*", UrlBuilder.encodePathSegment("Abc-123_x.y*"));
+    }
 }
 
